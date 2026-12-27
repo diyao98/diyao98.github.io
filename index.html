@@ -1,93 +1,43 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Di Yao · 个人主页</title>
-  <meta name="description" content="欢迎来到 Di Yao 的个人网站。这里记录我的个人作品、研究兴趣和学习经历。">
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f7f6f2;
-      color: #242424;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-
-    main {
-      max-width: 816px;
-      margin: 0 auto;
-      padding: clamp(48px, 8vw, 88px) 28px 40px;
-    }
-
-    header, footer { border-color: #d5d5cd; border-style: solid; }
-    header { padding-bottom: 36px; border-width: 0 0 1px; }
-
-    .label {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: #526b59;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 3px;
-    }
-
-    .label::before { content: ""; width: 36px; height: 1px; background: currentColor; }
-
-    h1 {
-      font-size: clamp(32px, 7vw, 64px);
-      line-height: 1.25;
-      letter-spacing: -0.035em;
-      margin: 24px 0 12px;
-      text-wrap: balance;
-    }
-
-    h1 span { color: #42604c; font-family: Georgia, serif; font-weight: 400; white-space: nowrap; }
-    h2 { margin: 40px 0 10px; font-size: 23px; font-weight: 600; }
-    h2 span { color: #586e60; font: italic 19px Georgia, serif; }
-    p { margin: 0; color: #555; font-size: 17px; line-height: 1.9; }
-
-    footer {
-      border-width: 1px 0 0;
-      margin-top: 56px;
-      padding-top: 22px;
-      color: #64645d;
-      font-size: 14px;
-    }
-
-    @media (max-width: 520px) {
-      main { padding-inline: 22px; }
-      h2 { margin-top: 32px; font-size: 21px; }
-      p { font-size: 16px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Textile art and research by Di Yao 姚迪. Six projects on the body, everyday objects and the labour of care, alongside publications, exhibitions and education.">
+  <title>Di Yao 姚迪 — Textile Artist &amp; Researcher</title>
+  <link rel="icon" href="needle.svg" type="image/svg+xml">
+  <link rel="preload" href="images/atelier.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="photographs.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="atelier.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="label" lang="en">PERSONAL WEBSITE</div>
-      <h1>你好，我是 <span lang="en">Di Yao</span>。</h1>
-      <p>欢迎来到我的个人网站。</p>
-    </header>
-
-    <section>
-      <h2>关于我 <span lang="en">/ About Me</span></h2>
-      <p>我在这里记录自己学到的东西，分享做过的作品。</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <div class="scene">
+        <img src="images/atelier.webp" alt="A cut-paper textile artist pulling red thread through a piece of silk." width="1962" height="801" fetchpriority="high">
+      </div>
+      <div class="intro-copy">
+        <h1>Di Yao</h1>
+        <p>Textile artist and researcher in Hong Kong.<br> I work with thread, dye and everyday objects to trace the gestures of care.</p>
+      </div>
     </section>
-
-    <section>
-      <h2>个人作品 <span lang="en">/ Projects</span></h2>
-      <p>这是我第一次用 GitHub 搭建个人网站。你正在浏览的这一页由 HTML 和 CSS 写成，发布在 GitHub Pages 上。</p>
-    </section>
-
-    <section>
-      <h2>研究兴趣 <span lang="en">/ Research</span></h2>
-      <p>我会在这里分享研究中遇到的问题、阅读笔记和思考。</p>
-    </section>
-
-    <footer lang="en">© Di Yao · Personal Website</footer>
+    <noscript>
+      <div class="bound simple">
+        <h2>Portfolio</h2>
+        <p>Traces · Romantic Dimension · Repair · Tendrils · Life Filter · Decorative Mosaic</p>
+        <p>Please enable JavaScript to browse the photographs, project notes and research. 请启用 JavaScript 浏览作品与研究。</p>
+        <p><a href="mailto:di_yao98@163.com">di_yao98@163.com</a></p>
+      </div>
+    </noscript>
   </main>
+  <footer id="contact"></footer>
+  <dialog id="viewer" aria-labelledby="viewer-label"></dialog>
+  <div id="status" role="status" aria-live="polite"></div>
 </body>
 </html>
