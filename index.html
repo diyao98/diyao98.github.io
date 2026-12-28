@@ -10,7 +10,7 @@
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/portrait.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=f35d708b94">
+  <link rel="stylesheet" href="style.css?v=3bf602b087">
   <script>
     (() => {
       const language = new URLSearchParams(location.search).get('lang');
@@ -19,10 +19,11 @@
       if (language === 'zh' || (language !== 'en' && last === 'zh')) document.documentElement.lang = 'zh-CN';
     })();
   </script>
-  <script defer src="photographs.js?v=8a5725f1de"></script>
+  <script defer src="photographs.js?v=54c02a19f8"></script>
   <script defer src="diary.js?v=00eac268a2"></script>
-  <script defer src="archive.js?v=83201b64f1"></script>
-  <script defer src="site.js?v=b307ca387c"></script>
+  <script defer src="archive.js?v=02bc54f5e1"></script>
+  <script defer src="paper-reader.js?v=55c966783d"></script>
+  <script defer src="site.js?v=55d405c532"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +33,14 @@
       <article class="bound simple">
         <h1>Di Yao 姚迪</h1>
         <p>Textile artist and PhD researcher at The Hong Kong Polytechnic University. I study how textiles can support the neck. In silk, I trace the work of my mother’s hands.</p>
+        <h2>Education</h2>
+        <ol>
+          <li>Sep 2026 – Present · The Hong Kong Polytechnic University · PhD student, School of Fashion and Textiles</li>
+          <li>Sep 2023 – Aug 2025 · Royal College of Art · MA in Textiles</li>
+          <li>Sep 2017 – Jul 2021 · Shanghai Institute of Visual Arts · BA in Fashion and Accessory Design</li>
+        </ol>
         <h2>Publications</h2>
-        <p><a href="https://doi.org/10.1080/14759756.2026.2650406">Materializing the Invisible: Embodied Translation of Domestic Labor Through Textile Resist-Dyeing Practices</a> · TEXTILE · Published 2026</p>
+        <p><a href="publications/materializing-the-invisible.pdf">Materializing the Invisible: Embodied Translation of Domestic Labor Through Textile Resist-Dyeing Practices</a> · TEXTILE · Published 2026</p>
         <p>Aesthetic Translation Strategies and Effect Evaluation of Everyday Readymades: A Case Study of "Life Filter" · The Design Journal · Under review</p>
         <h2>Portfolio</h2>
         <p>Traces · Romantic Dimension · Repair · Tendrils · Life Filter · Natural Growth · Suspended Desire · Decorative Mosaic</p>
@@ -52,6 +59,7 @@
     </noscript>
   </main>
   <footer id="contact"></footer>
+  <dialog id="paper-viewer" aria-label="PDF"></dialog>
   <dialog id="viewer" aria-labelledby="viewer-label"></dialog>
   <div id="status" role="status" aria-live="polite"></div>
 </body>

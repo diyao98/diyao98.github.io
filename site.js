@@ -36,7 +36,7 @@
     statusTime = setTimeout(() => el.classList.remove('show'), 2200);
   }
   function topbar() {
-    const items = [['about',say('About','关于我')],['research',say('Publications','论文')],['portfolio',say('Portfolio','作品')],['exhibitions',say('Exhibitions','展览')],['contact',say('Contact','联系')]];
+    const items = [['about',say('About','关于我')],['education',say('Education','教育经历')],['research',say('Publications','论文')],['portfolio',say('Portfolio','作品')],['exhibitions',say('Exhibitions','展览')],['contact',say('Contact','联系')]];
     const selected = index.has(current) ? 'portfolio' : 'about';
     mast.innerHTML = `<div class="mast-inner">
       <a class="signature" aria-label="${say('Di Yao, home','姚迪，返回首页')}" href="#home"><img src="needle.svg" width="70" height="45" alt=""></a>
@@ -93,9 +93,6 @@
           <p>${say('What would make someone want to wear a neck support every morning? At PolyU, I study how soft textiles and 3D-printed structures fit against the skin, how they look when worn and how much support they give.', '怎样的颈托，让人每天早上都愿意戴上？在香港理工大学，我研究柔性织物与 3D 打印结构贴着皮肤时的触感、戴上后的样子，以及它们能提供多少支撑。')}</p>
           <p>${say('At the Royal College of Art, I began with objects people could not bear to throw away. I stitched along the splits in a palm-leaf fan. Later, I repeated a gesture I knew from watching my mother wring out a towel, twisting lengths of silk before dipping them in dye.', '在英国皇家艺术学院，我从那些让人舍不得扔掉的物件开始。我沿着一把旧蒲扇的裂缝缝补。后来，我想起母亲拧毛巾的手势，也照着那样把丝绸绞紧，再浸入染液。')}</p>
         </section>
-        <section id="education"><h2 tabindex="-1">${say('Education','教育经历')}</h2>
-          <ol class="schools">${schools.map(education).join('')}</ol>
-        </section>
         <details class="fold" id="practice"><summary>${say('Creative practice','创作历程')}</summary>
           <ol class="practice-list">${practice.map(experience).join('')}</ol>
         </details>
@@ -105,10 +102,15 @@
   }
   function education(s) {
     return `<li class="school">
+      <span class="school-emblem" aria-hidden="true">
+        <span class="mark-${s.mark.toLowerCase()}"><img src="${s.logo}" alt="" loading="lazy" decoding="async"></span>
+      </span>
       <p class="date">${tr(s.dates)}</p>
-      <h3><a href="${s.url}" ${external}>${tr(s.name)} ${upRight}</a></h3>
-      <p>${tr(s.degree)}</p>
-      ${s.tutors?`<p class="faculty">${tr(s.tutors)}</p>`:''}
+      <div>
+        <h3><a href="${s.url}" ${external}>${tr(s.name)} ${upRight}</a></h3>
+        <p>${tr(s.degree)}</p>
+        ${s.tutors?`<p class="faculty">${tr(s.tutors)}</p>`:''}
+      </div>
     </li>`;
   }
   function experience([range,title,body,works]) {
@@ -121,15 +123,16 @@
     const doi = pub.doi && 'https://doi.org/'+pub.doi;
     const work = index.get(pub.project);
     const status = doi?say('Published 2026','2026 年发表'):tr(pub.status);
-    const destination = doi || '#'+pub.project;
-    const action = doi?say('Read article','阅读论文'):say('View Life Filter','查看《生活滤镜》');
+    const destination = pub.pdf || doi || '#'+pub.project;
+    const action = pub.pdf?say('Read PDF','阅读 PDF'):doi?say('Read article','阅读论文'):say('View Life Filter','查看《生活滤镜》');
+    const reader = pub.pdf ? 'data-read-paper="'+pub.project+'" aria-haspopup="dialog"' : '';
     return `<article class="paper-preview" id="paper-${pub.project}" tabindex="-1">
-      <a class="paper-art" href="${destination}" ${doi?external:''} tabindex="-1" aria-label="${action}">${photo(pub.image)}</a>
+      <a class="paper-art" href="${destination}" ${reader} ${doi?external:''} tabindex="-1" aria-label="${action}">${photo(pub.image)}</a>
       <div class="paper-copy">
         <p class="meta"><cite lang="en">${pub.venue}</cite> <span>·</span> <span class="paper-status">${status}</span></p>
-        <h3>${doi?`<a href="${doi}" ${external}>${title.replace('Resist-Dyeing','<span class="together">Resist-Dyeing</span>')}</a>`:title}</h3>
+        <h3>${doi?`<a href="${destination}" ${reader} ${external}>${title.replace('Resist-Dyeing','<span class="together">Resist-Dyeing</span>')}</a>`:title}</h3>
         <div class="paper-links">
-          <a class="small-link" href="${destination}" ${doi?external:''}>${emphasis(action)} ${doi?upRight:arrow()}</a>
+          <a class="small-link" href="${destination}" ${reader} ${doi?external:''}>${emphasis(action)} ${doi&&!pub.pdf?upRight:arrow()}</a>
           <button type="button" class="paper-toggle" aria-label="${say('Details for','论文详情 ·')} ${title}" aria-expanded="false" aria-controls="details-${pub.project}">${say('Details','详情')}</button>
         </div>
         <div class="paper-note" id="details-${pub.project}" hidden>
@@ -145,18 +148,11 @@
       </div>
     </article>`;
   }
-  function showRow([date,name,situation,location]) {
-    const city = zh ? location[1].split(' · ').at(-1) : location[0].split(', ')[0];
-    const short = {
-      'Royal College of Art Textile Festival':'英国皇家艺术学院纺织节',
-      'Royal College of Art WIP Show':'英国皇家艺术学院在研作品展',
-      'MP Gallery Exhibition':'MP 画廊展览'
-    };
+  function showRow([date,name,city]) {
     return `<li class="show-row">
       <time datetime="${date.replace('.','-')}">${date}</time>
-      <div><h3>${zh?(short[name] || name):name}</h3>
-        <p class="show-info" hidden>${zh && short[name]?name+' · ':''}${tr(situation)}</p></div>
-      <span>${city}</span>
+      <h3>${tr(name)}</h3>
+      <span>${tr(city)}</span>
     </li>`;
   }
   function ribbon() {
@@ -175,13 +171,17 @@
         </div>
         <button type="button" class="ink work-toggle" aria-expanded="false" aria-controls="work-index">${say('View all work','查看全部作品')}</button>
       </div>
-      <ol class="work-index bound" id="work-index" hidden>
+      <ol class="bound work-index" id="work-index" hidden>
         ${projects.map(p=>`<li><a href="#${p.slug}"><span>${label(p)}</span><small>${p.year}</small>${arrow()}</a></li>`).join('')}
       </ol>
     </section>`;
   }
   function homePage() {
     return `${intro()}
+      <section id="education" class="bound" aria-labelledby="education-title">
+        <h2 tabindex="-1" id="education-title">${say('Education','教育经历')}</h2>
+        <ol class="schools">${schools.map(education).join('')}</ol>
+      </section>
       <section id="research" class="bound" aria-labelledby="research-title">
         <h2 tabindex="-1" id="research-title">${say('Publications','论文')}</h2>
         <div id="publications">${publications.map(journalCard).join('')}</div>
@@ -190,7 +190,6 @@
       <section id="exhibitions" class="bound" aria-labelledby="shows-title">
         <h2 tabindex="-1" id="shows-title">${say('Exhibitions','展览')}</h2>
         <ol class="show-list" id="show-list">${exhibitions.map(showRow).join('')}</ol>
-        <button type="button" class="show-toggle" aria-expanded="false" aria-controls="show-list">${say('Exhibition details','展览详情')}</button>
       </section>`;
   }
 
@@ -346,9 +345,69 @@
     }
   }
 
+  function filmPlate(w) {
+    const {poster,duration,description}=w.film;
+    return `<figure class="plate film" id="piece-${workId(w)}" tabindex="-1">
+      <div class="film-stage">
+        <video playsinline preload="none" width="1920" height="1080" poster="${poster}"
+          aria-label="${say('Traces, 2025','痕迹，2025 年')}" aria-describedby="film-description"></video>
+        <button class="film-play" type="button" aria-label="${say('Play film','播放影像')}" aria-describedby="film-description">
+          <svg aria-hidden="true" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M22 18l13 8-13 8z"/></svg>
+        </button>
+      </div>
+      <span id="film-description" hidden>${tr(description)}</span>
+      <figcaption class="plate-key">
+        <span>${label(w)}</span>
+        <a class="film-link" hidden ${external}>${say('Open video','打开视频')}</a>
+        <time datetime="PT1M52S">${duration}</time>
+      </figcaption>
+    </figure>`;
+  }
+
+  // Fetch the movie only on a deliberate play. Keep native controls for
+  // seeking, fullscreen and keyboard operation, including on iOS.
+  function bindFilm(existing,resume) {
+    const frame=$('.film',main);
+    if (!frame) return;
+    const play=$('.film-play',frame);
+    const link=$('.film-link',frame);
+    let video=$('video',frame);
+    if (existing?.hasAttribute('src')) {
+      // Retain the playhead and the user's volume on a language change.
+      existing.setAttribute('aria-label',video.getAttribute('aria-label'));
+      video.replaceWith(existing);
+      video=existing;
+      play.hidden=true;
+    }
+    const showLink=()=>{
+      link.href=video.src;
+      link.hidden=false;
+    };
+    video.onerror=showLink;
+    if (video.error) showLink();
+    // Only resume a film the visitor was already watching before switching languages.
+    if (resume) video.play()?.catch(()=>{});
+    if (play.hidden) return;
+    play.addEventListener('click',()=>{
+      play.hidden=true;
+      video.controls=true;
+      video.src=index.get(current).works.find(w=>w.film).film.src;
+      video.focus({preventScroll:true});
+      video.play()?.catch(err=>{
+        if (err.name!=='AbortError' && err.name!=='NotAllowedError') showLink();
+      });
+    },{once:true});
+  }
+
+
   function collection(p) {
     return `<div class="pieces ${p.slug}">${p.works.map((w,i)=>{
       if (w.entries) return diaryReader(w);
+      if (w.film) return filmPlate(w);
+      if (w.panorama) return `<figure class="plate panorama" id="piece-${workId(w)}" tabindex="-1">
+        ${galleryPhoto(w.photos[0],w,routeNow().endsWith('/'+workId(w)))}
+        <figcaption class="plate-key"><span>${label(w)}</span><span>${label(p)}, ${p.year}</span></figcaption>
+      </figure>`;
       const lead = i===0 || routeNow().split('/')[1]===workId(w);
       const layout = w.photos.length > 2 ? 'trio' : w.photos.length === 2 ? 'pair' : 'single';
       const prints = w.photos.map((id,j)=>galleryPhoto(id,w,lead && j===0,'view-'+j));
@@ -383,7 +442,8 @@
                 <p class="project-medium">${tr(p.materials)}</p>
                 ${paper?`<a class="small-link" href="#research/${p.slug}">${emphasis(say('Related research','相关研究')+' · '+paper.venue)} ${arrow()}</a>`:''}
               </details>
-              ${p.slug==='traces'?`<a href="#traces/stitching-diary" class="small-link">${emphasis(say('Stitching Diary','缝纫日记'))} ${arrow()}</a>`:''}
+              ${p.slug==='traces'?`<a href="#traces/stitching-diary" class="small-link">${emphasis(say('Stitching Diary','缝纫日记'))} ${arrow()}</a>
+              <a href="#traces/film" class="small-link">${emphasis(say('Film','影像'))} ${arrow()}</a>`:''}
             </div>
           </div>
         </div>
@@ -420,6 +480,10 @@
       slides.forEach((a,i)=>{
         const x = mod(i-pos+n/2)-n/2;
         a.style.transform = `translate3d(${(x*step).toFixed(3)}px,0,0)`;
+        // At the edges show a single detail. Reveal its partner continuously as it slides to centre.
+        if (projects[i].covers.length===2) {
+          a.style.setProperty('--shift',Math.max(-1,Math.min(1,x)).toFixed(4));
+        }
         if (!changed) return;
         a.tabIndex = currentIndex===i ? 0 : -1;
         const side = i===currentIndex ? 'center' : i===mod(currentIndex-1) ? 'left' : i===mod(currentIndex+1) ? 'right' : 'off';
@@ -497,7 +561,10 @@
         const flick=(e.timeStamp-drag.time<100 && e.type==='pointerup') ? drag.speed : 0;
         const displacement=pos-drag.origin;
         let to=pos-Math.max(-.72, Math.min(.72,flick*210/step));
-        if (Math.abs(displacement)>.15 && Math.abs(displacement)<.5 && Math.abs(flick)<.35) {
+        // On wide screens a short, deliberate swipe can end shy of the midpoint.
+        const shortSwipe=Math.abs(displacement)>.15 && Math.abs(displacement)<.5;
+        const continuing=flick*displacement<0 && Math.round(to)===Math.round(drag.origin);
+        if (shortSwipe && (Math.abs(flick)<.35 || continuing)) {
           to=Math.round(drag.origin)+Math.sign(displacement);
         }
         snap(to);
@@ -542,6 +609,7 @@
     const set = project.works.flatMap(work=>work.photos.map(id=>({id,work})));
     let item = set.findIndex(x=>x.id===id);
     if (item<0) return;
+    $('.film video',main)?.pause();
     const handlers = new AbortController();
     const {signal} = handlers;
     let pointer = null, scale = 1, panX = 0, panY = 0;
@@ -667,7 +735,7 @@
     }
     status(kind==='email'?say('Email address copied','邮箱已复制'):say('Citation copied','引用已复制'));
   }
-  // About, publications, exhibitions and the portfolio are part of one page.
+  // About, education, publications, portfolio and exhibitions share a page.
   // Existing shared links also lead to their original sections.
   const routeNow = () => location.hash.slice(1) || 'home';
   const pageFor = (to,restore) => {
@@ -679,6 +747,9 @@
     releaseViewer?.();
     galleryController?.abort();
     galleryController=null;
+    const movie=$('.film video',main);
+    const resume=base===current && movie && !movie.paused && !movie.ended;
+    if (base!==current) movie?.pause();
     current = base;
     document.documentElement.lang=zh?'zh-CN':'en';
     document.body.dataset.page=current;
@@ -686,7 +757,7 @@
     topbar();
     contact();
     main.innerHTML=index.has(current)?workPage(index.get(current)):homePage();
-    if (current==='traces') bindDiary();
+    if (current==='traces') { bindDiary(); bindFilm(movie,resume); }
     if (current==='home') {
       galleryController=new AbortController();
       mountGallery($('.gallery'),galleryController.signal);
@@ -703,8 +774,6 @@
       el.closest('.date-strip').classList.toggle('expanded',open);
       button.textContent=open?say('Collapse','收起日期'):say('All dates','全部日期');
       if(!open) revealDate();
-    } else if(el.id==='show-list') {
-      el.querySelectorAll('.show-info').forEach(item=>item.hidden=!open);
     } else {
       el.hidden=!open;
       if(el.id==='work-index') button.textContent=open?say('Close index','收起目录'):say('View all work','查看全部作品');
@@ -729,7 +798,7 @@
       if(part && find('paper-'+part))return find('paper-'+part);
       return find('research');
     }
-    if(base==='exhibitions')return find('exhibitions');
+    if(base==='education' || base==='exhibitions')return find(base);
     if(base==='about' && ['education','exhibitions','practice','doctoral'].includes(part))return find(part);
     if(index.has(base) && part) {
       return find('piece-'+part);
@@ -741,9 +810,11 @@
     if (el?.classList.contains('plate')) {
       all('img[loading="lazy"]',el).forEach(img=>img.loading='eager');
     }
-    const gap = el?.classList.contains('diary')
+    const gap = el?.matches('.film,.panorama')
+      ? Math.max(12,Math.min(narrowMenu.matches ? 50 : 128,(innerHeight-mast.offsetHeight-el.offsetHeight)/2))
+      : el?.classList.contains('diary')
       ? Math.max(16, Math.min(narrowMenu.matches?32:64,(innerHeight-mast.offsetHeight-el.offsetHeight)/2))
-      : el?.id==='portfolio' && !narrowMenu.matches
+      : ['education','research','portfolio','exhibitions'].includes(el?.id) && !narrowMenu.matches
       ? Math.min(58,Math.max(14,(innerHeight-mast.offsetHeight-el.offsetHeight)/2))
       : el ? (innerWidth>760 ? 28 : 18) : 0;
     const destination=el ? scrollY+el.getBoundingClientRect().top-mast.offsetHeight-gap : 0;
@@ -751,10 +822,37 @@
     focus.focus({preventScroll:true});
     window.scrollTo({top:Math.max(0,destination),left:0,behavior:'instant'});
   }
+  let paperSource=null;
+  function returnToPaper(source) {
+    if(!source?.isConnected || current!=='home')return;
+    // Re-anchor after closing, even if a phone changed orientation while reading.
+    scrollToAnchor('research');
+    const rect=source.getBoundingClientRect();
+    const over=rect.bottom-innerHeight+16;
+    if(over>0 && rect.height<innerHeight-mast.offsetHeight-36){
+      window.scrollBy({top:over,behavior:'instant'});
+    }
+    source.focus({preventScroll:true});
+    updateHeader();
+  }
+  function showPaper(pub,source,pushed) {
+    paperSource=source;
+    openPaperReader(pub,zh,()=>{
+      if(pushed && history.state?.reader) {
+        history.back();
+      } else {
+        paperSource=null;
+        try{history.replaceState(null,'','#research')}catch{}
+        returnToPaper(source);
+      }
+    });
+  }
   function remember() {
     try {history.replaceState({scroll:scrollY,base:current,slide:railSlide,opened:expanded()},'');} catch {}
   }
   function navigate(route, restore=null) {
+    const paper=route.startsWith('read/') && publications.find(p=>p.pdf && 'read/'+p.project===route);
+    if(paper)route='research';
     const dest=pageFor(route,restore);
     if(current)toggleMenu(false);
     const requested=datedRoute(route);
@@ -776,13 +874,17 @@
         const note=document.getElementById('details-'+part);
         if(note)panel(note.closest('article').querySelector('.paper-toggle'),true);
       }
-      if(base==='about' && ['doctoral','education','practice'].includes(part)) {
+      if(base==='about' && ['doctoral','practice'].includes(part)) {
         panel($('.more-profile'),true);
         if(part==='practice')$('#practice').open=true;
       }
       scrollToAnchor(route);
     }
     updateHeader();
+    if (paper && typeof openPaperReader==='function') {
+      const opener=$('#paper-'+paper.project+' .paper-links [data-read-paper]');
+      showPaper(paper,opener,!!restore?.reader);
+    }
   }
   function visit(to) {
     if (to!==routeNow()) {
@@ -796,7 +898,7 @@
     // Match the visible caption or dated line after the language reflows.
     const fragments = '.intro, #doctoral, #education, .work-intro, .plate, .diary-reader, .school, #research, #portfolio, .work-index, #exhibitions, .show-row, .paper-preview, .practice-list li, footer';
     const old = all(fragments);
-    const edge=mast.offsetHeight+55;
+    const edge=mast.offsetHeight+64;
     const active = old.reduce((best,el,i)=>{
       if (!el.getClientRects().length) return best;
       const y=el.getBoundingClientRect().top;
@@ -824,8 +926,8 @@
   }
   function updateHeader() {
     mast.classList.toggle('scrolled',scrollY>20);
-    const bottom=(scrollY+innerHeight>=document.documentElement.scrollHeight-40 && scrollY>100);
-    mast.classList.toggle('at-contact',bottom);
+    const bottom=scrollY>100 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+
     let here='portfolio';
     if(current==='home'){
       const line=mast.offsetHeight+Math.min(132,innerHeight*.19);
@@ -834,9 +936,16 @@
       if(shows<=line)here='exhibitions';
       else if($('#portfolio').getBoundingClientRect().top<=line)here='portfolio';
       else if(research<=line)here='research';
+      else if($('#education').getBoundingClientRect().top<=line)here='education';
       else here='about';
     }
-    if(bottom)here='contact';
+    if (bottom) {
+      // On tall screens the last two links can lead to the same scroll position.
+      const showList=current==='home' && ['exhibitions','about/exhibitions'].includes(routeNow()) &&
+        $('#exhibitions').getBoundingClientRect().top>=mast.offsetHeight-1;
+      here=showList ? 'exhibitions' : 'contact';
+    }
+    mast.classList.toggle('at-contact',here==='contact');
     const active=$('#links [aria-current]');
     if (active?.hash!=='#'+here) {
       active?.removeAttribute('aria-current');
@@ -854,6 +963,17 @@
       return;
     }
     if (menu) toggleMenu(false);
+    if (target.hasAttribute('data-read-paper')) {
+      const pub=publications.find(p=>p.project===target.dataset.readPaper && p.pdf);
+      if (!pub || typeof openPaperReader!=='function' || typeof HTMLDialogElement==='undefined') return;
+      e.preventDefault();
+      remember();
+      const slug='read/'+pub.project;
+      let pushed=false;
+      try {history.pushState({reader:true},'','#'+slug); pushed=true;} catch {}
+      showPaper(pub,target,pushed);
+      return;
+    }
     if (target.id==='language') translate();
     else if (target.hasAttribute('data-top')) scrollToAnchor(current);
     else if (target.hasAttribute('data-entry')) selectEntry(Number(target.dataset.entry));
@@ -864,7 +984,7 @@
       scrollToAnchor('about');
       $('.more-profile').focus({preventScroll:true});
     }
-    else if (target.matches('.paper-toggle,.show-toggle,.more-profile,.dates-toggle,.work-toggle')) {
+    else if (target.matches('.paper-toggle,.more-profile,.dates-toggle,.work-toggle')) {
       const open=target.getAttribute('aria-expanded')!=='true';
       panel(target,open);
       if(target.matches('.more-profile')){
@@ -887,10 +1007,6 @@
         const card=target.closest('.paper-preview');
         const rect=card.getBoundingClientRect();
         if(rect.bottom>innerHeight-26)window.scrollBy({top:Math.min(rect.bottom-innerHeight+26,Math.max(0,rect.top-mast.offsetHeight-26)),behavior:'instant'});
-      }
-      if (target.matches('.show-toggle')) {
-        const heading=$('#exhibitions').getBoundingClientRect().top;
-        if (heading<mast.offsetHeight) scrollToAnchor('exhibitions');
       }
       updateHeader();
     }
@@ -916,7 +1032,11 @@
   window.addEventListener('resize',()=>{updateHeader();if(current==='traces')revealDate()});
   window.addEventListener('popstate',e=>{
     releaseViewer?.();
+    const returning=paperSource;
+    paperSource=null;
+    document.getElementById('paper-viewer')?.close();
     navigate(routeNow(),e.state);
+    if(returning && !paperSource) returnToPaper(returning);
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   zh=document.documentElement.lang.startsWith('zh');
@@ -925,7 +1045,7 @@
   const startY=scrollY;
   document.fonts?.ready.then(()=>{
     if (initial===routeNow() && Math.abs(scrollY-startY)<2 && !dialog.open && initial!=='home') {
-      scrollToAnchor(initial);
+      scrollToAnchor(initial.startsWith('read/')?'research':initial);
     }
     updateHeader();
   });

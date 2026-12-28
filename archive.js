@@ -36,7 +36,14 @@ const projects = [
       piece('36 Hours','36 小时','28 × 23',silk,dye,[142,144,145]),
       piece('53 Hours','53 小时','24 × 21',silk,dye,[149,151,152]),
       piece('Internalise','内化','22 × 5',textPair('Silk organza and cotton yarn','真丝欧根纱、棉纱'),dye,[155,157,158]),
-      {...piece('Stitching Diary','缝纫日记','',textPair('Handwritten diary','手写日记'),null,[161]), entries:diary}
+      {...piece('Stitching Diary','缝纫日记','',textPair('Handwritten diary','手写日记'),null,[161]), entries:diary},
+      {title:'Film', zh:'影像', photos:[], film:{
+        src:"films/traces.mp4", poster:"films/traces-poster.webp", duration:'01:52',
+        description:textPair(
+          'Hands stitch red silk in a small frame over images of a floor being swept and dishes being washed.',
+          '小画面里，双手用针线缝着红色丝绸。画面背后是扫地、洗碗的动作。')
+      }},
+      {...piece('Installation view','作品全景','',textPair('Traces','痕迹'),null,[244]), panorama:true}
     ]
   },
   {
@@ -150,7 +157,7 @@ const publications = [
     titleZh:'让隐形劳动显形：以纺织防染实践转译家务劳动的身体经验',
     venue:'TEXTILE', issue:'2026, 24(4), 998–1008',
     status:textPair('Published','已发表'), doi:'10.1080/14759756.2026.2650406',
-    project:'traces', image:243,
+    project:'traces', image:243, pdf:"publications/materializing-the-invisible.pdf",
     note:textPair('How can cloth record the effort that goes into keeping a home clean? I trace the pressure and rhythm of repetitive work through the patches of silk that stitching and binding shield from dye.',
                   '把一间屋子打扫干净，要花多少力气？丝绸缝扎后，染液难以渗入针脚收紧的部分。我从这些留白中追溯重复劳动的力度与节奏。')
   },
@@ -167,21 +174,21 @@ const publications = [
 
 const schools = [
   {
-    mark:'PolyU', url:'https://www.polyu.edu.hk/sft/',
+    mark:'PolyU', logo:"images/schools/polyu.png", url:'https://www.polyu.edu.hk/sft/',
     dates:textPair('Sep 2026 – Present','2026.09 至今'),
     name:textPair('The Hong Kong Polytechnic University','香港理工大学'),
     degree:textPair('PhD student, School of Fashion and Textiles','时装及纺织学院 · 博士研究生'),
     tutors:textPair('Supervised by Chu-po Ho and co-supervised by Tsai-chun Huang','导师 Chu-po Ho · 联合导师 Tsai-chun Huang')
   },
   {
-    mark:'RCA', url:'https://www.rca.ac.uk/study/programme-finder/textiles-ma/',
+    mark:'RCA', logo:"images/schools/rca.svg", url:'https://www.rca.ac.uk/study/programme-finder/textiles-ma/',
     dates:textPair('Sep 2023 – Aug 2025','2023.09 – 2025.08'),
     name:textPair('Royal College of Art','英国皇家艺术学院'),
     degree:textPair('MA in Textiles','纺织品设计 · 艺术硕士'),
     tutors:textPair('Supervised by Fiona Curran and Neil Musson','导师 Fiona Curran、Neil Musson')
   },
   {
-    mark:'SIVA', url:'https://www.siva.edu.cn/',
+    mark:'SIVA', logo:"images/schools/siva.jpg", url:'https://www.siva.edu.cn/',
     dates:textPair('Sep 2017 – Jul 2021','2017.09 – 2021.07'),
     name:textPair('Shanghai Institute of Visual Arts','上海视觉艺术学院'),
     degree:textPair('BA in Fashion and Accessory Design','服装与服饰设计 · 艺术学士')
@@ -189,12 +196,12 @@ const schools = [
 ];
 
 const exhibitions = [
-  ['2025.08','SPINEXPO Shanghai',textPair('International Yarn and Knitwear Trade Fair','上海国际流行纱线及针织品展览会'),textPair('Shanghai, China','中国 · 上海')],
-  ['2025.07','Royal College of Art Textile Festival',textPair('Royal College of Art','英国皇家艺术学院'),textPair('London, UK','英国 · 伦敦')],
-  ['2024.08','LABYRINTH',textPair('Contemporary Art Exhibition','当代艺术展'),textPair('Foshan, China','中国 · 佛山')],
-  ['2024.05','Royal College of Art WIP Show',textPair('Work-in-progress exhibition, Royal College of Art','英国皇家艺术学院在研作品展'),textPair('London, UK','英国 · 伦敦')],
-  ['2024.01','MP Gallery Exhibition',textPair('MP Gallery','MP 画廊'),textPair('London, UK','英国 · 伦敦')],
-  ['2023.07','Neverland',textPair('Contemporary Art Exhibition','当代艺术展'),textPair('Shanghai, China','中国 · 上海')]
+  ['2025.08',textPair('SPINEXPO Shanghai','SPINEXPO Shanghai'),textPair('Shanghai','上海')],
+  ['2025.07',textPair('Royal College of Art Textile Festival','英国皇家艺术学院纺织节'),textPair('London','伦敦')],
+  ['2024.08',textPair('LABYRINTH','LABYRINTH'),textPair('Foshan','佛山')],
+  ['2024.05',textPair('Royal College of Art WIP Show','英国皇家艺术学院在研作品展'),textPair('London','伦敦')],
+  ['2024.01',textPair('MP Gallery Exhibition','MP 画廊展览'),textPair('London','伦敦')],
+  ['2023.07',textPair('Neverland','Neverland'),textPair('Shanghai','上海')]
 ];
 
 const practice = [
