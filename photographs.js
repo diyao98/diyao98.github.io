@@ -48,5 +48,5 @@ const photographs = {
   155: ["images/traces/internalise.webp", 866, 1204, "A narrow twist of silk bound with pale cotton thread and a handwritten question.", "淡色棉线缠绕狭长的丝绸，旁边写着一个问题。"],
   157: ["images/traces/internalise-2.webp", 503, 759, "A thin purple strip of silk with horizontal lines of stitches.", "带着横向针脚的紫色细长丝片。"],
   158: ["images/traces/internalise-3.webp", 503, 759, "A twisting red and cream strand, pulled tight in the middle.", "红白相间的丝缕在中段收紧，蜿蜒向下。"],
-  161: ["images/traces/stitching-diary.webp", 722, 1003, "Stitching Diary, a handwritten record from 12 June to 8 July on a single sheet.", "《缝纫日记》，一张纸上写着六月十二日至七月八日的记录。"],
+  161: ["images/traces/stitching-diary.webp", 722, 1003, "Stitching Diary, a handwritten record from 12 June to 5 July 2025, with three entries on the last day.", "《缝纫日记》，从六月十二日写到七月五日，最后一天留有三则记录。"],
 };

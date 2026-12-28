@@ -18,16 +18,7 @@ function piece(title, zh, size, medium, technique, photos, note) {
   return {title, zh, size, medium, technique, photos, note};
 }
 
-// Date, baseline of that entry as a percentage of the photograph,
-// and selected lines from the artist’s handwritten Stitching Diary, p. 25.
-const diary = [
-  ['06.18',39.3,textPair('It’s raining outside now. It’s 15:45.', '外面在下雨。现在是下午三点四十五分。')],
-  ['06.20',45.4,textPair('It’s very quiet. No one is disturbing me.', '很安静。没有人打扰我。')],
-  ['06.24',51.6,textPair('I really forgot to eat. How did time pass so fast? I only stitched fifteen rows.', '我真的忘了吃饭。时间怎么过得这么快？我才缝了十五行。')],
-  ['06.29',61.8,textPair('My stitching is getting so slick. I feel so peaceful.', '针脚越来越顺了。我心里很平静。')],
-  ['07.04',69.7,textPair('My hands don’t feel like a young girl’s hands anymore.', '我的手已经不像年轻女孩的手了。')]
-];
-
+// The eighteen diary stanzas live in diary.js.
 const projects = [
   {
     slug:'traces', title:'Traces', zh:'痕迹', year:2025,
@@ -36,7 +27,7 @@ const projects = [
     materials:textPair('Silk, cotton thread and botanical dyes', '丝绸、棉线、植物染料'),
     intro:[
       textPair(
-        'I began with the movements of my mother’s hands as she did the housework. She folds a shirt, wipes a table. By the time the room is clean, the evidence of her labour has disappeared.',
+        'I began with the movements of my mother’s hands as she did the housework. She folds a shirt and wipes a table. By the time the room is clean, the evidence of her labour has disappeared.',
         '《痕迹》从母亲做家务时的一双手开始。衣服叠好了，桌面擦干净了。屋里越是整洁，越难看见她刚才付出的劳动。'),
       textPair(
         'I repeated those gestures in silk. I rubbed, folded and pulled the cloth, held it with running stitches and lowered it into dye. The tighter the stitches, the less dye could reach the folds. In these small differences of colour I could read the changing pressure of my hands. Four works are named for the hours I spent stitching.',
@@ -47,7 +38,7 @@ const projects = [
         textPair('I stitched in one direction, then rubbed the silk. Madder, sappanwood, black bean skins, butterfly pea and isatis root left their colours in the folds.',
                  '我沿同一个方向运针，再反复揉搓丝绸。茜草、苏木、黑豆皮、蝶豆花和板蓝根的颜色留在褶皱里。')),
       piece('84 Hours','84 小时','30 × 15',silk,dye,[136,138,139],
-        textPair('Five days, eighty-four hours of stitching. I folded and bound the cloth, then held sections between chopsticks. In the space for emotion on my label I wrote “Repetitive, repetitive…”',
+        textPair('Five days, eighty-four hours of stitching. I folded and bound the cloth, then held sections between chopsticks. On the label, under “Emotion”, I wrote “Repetitive, repetitive…”',
                  '五天，八十四小时的缝制。我把布折起来，捆扎，再用筷子夹紧局部。标签上记录情绪的那一栏，我写下了“重复，重复……”。')),
       piece('36 Hours','36 小时','28 × 23',silk,dye,[142,144,145],
         textPair('A second line of running stitch crosses the first. I twisted the silk like a towel, folded it and dyed the bundle under weight.',
@@ -62,7 +53,7 @@ const projects = [
   },
   {
     slug:'romantic-dimension', title:'Romantic Dimension', zh:'浪漫的维度', year:2024,
-    cover:113,
+    cover:119,
     type:textPair('Installation and photography', '装置与摄影'),
     materials:textPair('Domestic objects, embroidery and mixed media','家用器物、刺绣、综合材料'),
     intro:[
@@ -118,7 +109,7 @@ const projects = [
   },
   {
     slug:'life-filter', title:'Life Filter', zh:'生活滤镜', year:2022,
-    cover:88,
+    cover:87,
     type:textPair('Objects and photography', '器物与摄影'),
     materials:resin,
     intro:[
@@ -135,7 +126,7 @@ const projects = [
   },
   {
     slug:'decorative-mosaic', title:'Decorative Mosaic', zh:'装饰性马赛克', year:2021,
-    cover:62,
+    cover:65,
     type:textPair('Wearable textiles', '可穿戴纺织作品'),
     materials:textPair('Fishing line, mesh tubing and beads','鱼线、网管与串珠'),
     intro:[
@@ -154,15 +145,17 @@ const projects = [
 
 const publications = [
   {
+    short:textPair('Materializing the Invisible','让隐形劳动显形'),
     title:'Materializing the Invisible: Embodied Translation of Domestic Labor Through Textile Resist-Dyeing Practices',
     titleZh:'让隐形劳动显形：以纺织防染实践转译家务劳动的身体经验',
-    venue:'TEXTILE', issue:'2026, 24 (4), 998–1008',
+    venue:'TEXTILE', issue:'2026, 24(4), 998–1008',
     status:textPair('Published','已发表'), doi:'10.1080/14759756.2026.2650406',
     project:'traces', image:28,
     note:textPair('How can cloth record the effort that goes into keeping a home clean? I trace the pressure and rhythm of repetitive work through the patches of silk that stitching and binding shield from dye.',
                   '把一间屋子打扫干净，要花多少力气？丝绸缝扎后，染液难以渗入针脚收紧的部分。我从这些留白中追溯重复劳动的力度与节奏。')
   },
   {
+    short:textPair('Everyday Readymades','日常现成品的审美转译'),
     title:'Aesthetic Translation Strategies and Effect Evaluation of Everyday Readymades: A Case Study of "Life Filter"',
     titleZh:'日常现成品的审美转译策略与效果评估：以《生活滤镜》为例',
     venue:'The Design Journal', issue:'',
@@ -175,21 +168,21 @@ const publications = [
 
 const schools = [
   {
-    mark:'PolyU', url:'https://www.polyu.edu.hk/sft/',
+    url:'https://www.polyu.edu.hk/sft/',
     dates:textPair('Sep 2026 – Present','2026.09 至今'),
     name:textPair('The Hong Kong Polytechnic University','香港理工大学'),
     degree:textPair('PhD student, School of Fashion and Textiles','时装及纺织学院 · 博士研究生'),
     tutors:textPair('Supervised by Chu-po Ho and co-supervised by Tsai-chun Huang','导师 Chu-po Ho · 联合导师 Tsai-chun Huang')
   },
   {
-    mark:'RCA', url:'https://www.rca.ac.uk/study/programme-finder/textiles-ma/',
+    url:'https://www.rca.ac.uk/study/programme-finder/textiles-ma/',
     dates:textPair('Sep 2023 – Aug 2025','2023.09 – 2025.08'),
     name:textPair('Royal College of Art','英国皇家艺术学院'),
     degree:textPair('MA in Textiles','纺织品设计 · 艺术硕士'),
     tutors:textPair('Supervised by Fiona Curran and Neil Musson','导师 Fiona Curran、Neil Musson')
   },
   {
-    mark:'SIVA', url:'https://www.siva.edu.cn/',
+    url:'https://www.siva.edu.cn/',
     dates:textPair('Sep 2017 – Jul 2021','2017.09 – 2021.07'),
     name:textPair('Shanghai Institute of Visual Arts','上海视觉艺术学院'),
     degree:textPair('BA in Fashion and Accessory Design','服装与服饰设计 · 艺术学士')
