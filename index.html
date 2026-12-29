@@ -10,7 +10,11 @@
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/portrait.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=3bf602b087">
+  <link rel="stylesheet" href="style.css?v=2526e14989">
+  <style>
+    .image-open[data-zoom="245"] img, .viewstage[data-view="245"] img { filter:url(#space-daylight) }
+    .image-open[data-zoom="245"]:hover img { filter:url(#space-daylight) brightness(.94) }
+  </style>
   <script>
     (() => {
       const language = new URLSearchParams(location.search).get('lang');
@@ -19,14 +23,26 @@
       if (language === 'zh' || (language !== 'en' && last === 'zh')) document.documentElement.lang = 'zh-CN';
     })();
   </script>
-  <script defer src="photographs.js?v=54c02a19f8"></script>
+  <script defer src="photographs.js?v=732cd3c65a"></script>
   <script defer src="diary.js?v=00eac268a2"></script>
-  <script defer src="archive.js?v=02bc54f5e1"></script>
+  <script defer src="archive.js?v=9558feaf5f"></script>
   <script defer src="paper-reader.js?v=55c966783d"></script>
-  <script defer src="site.js?v=55d405c532"></script>
+  <script defer src="site.js?v=a6775fb93e"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <!-- Life Filter, Space. Lift midtones without clipping the highlights on the beads. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="space-daylight" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 .07 .154 .251 .351 .448 .537 .615 .683 .743 .798 .844 .886 .921 .951 .977 1"/>
+          <feFuncG type="table" tableValues="0 .07 .154 .251 .351 .448 .537 .615 .683 .743 .798 .844 .886 .921 .951 .977 1"/>
+          <feFuncB type="table" tableValues="0 .07 .154 .251 .351 .448 .537 .615 .683 .743 .798 .844 .886 .921 .951 .977 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <header id="site-header"></header>
   <main id="main" tabindex="-1">
     <noscript>
@@ -47,8 +63,8 @@
         <h2>Exhibitions</h2>
         <ol>
           <li>2025.08 · SPINEXPO Shanghai · Shanghai</li>
-          <li>2025.07 · Royal College of Art Textile Festival · London</li>
           <li>2024.08 · LABYRINTH · Foshan</li>
+          <li>2024.07 · Royal College of Art Textile Festival · London</li>
           <li>2024.05 · Royal College of Art WIP Show · London</li>
           <li>2024.01 · MP Gallery Exhibition · London</li>
           <li>2023.07 · Neverland · Shanghai</li>

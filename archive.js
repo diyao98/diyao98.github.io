@@ -38,7 +38,7 @@ const projects = [
       piece('Internalise','内化','22 × 5',textPair('Silk organza and cotton yarn','真丝欧根纱、棉纱'),dye,[155,157,158]),
       {...piece('Stitching Diary','缝纫日记','',textPair('Handwritten diary','手写日记'),null,[161]), entries:diary},
       {title:'Film', zh:'影像', photos:[], film:{
-        src:"films/traces.mp4", poster:"films/traces-poster.webp", duration:'01:52',
+        src:"films/traces.mp4?v=ef7ff313ef", poster:"films/traces-poster.webp", duration:'01:52',
         description:textPair(
           'Hands stitch red silk in a small frame over images of a floor being swept and dishes being washed.',
           '小画面里，双手用针线缝着红色丝绸。画面背后是扫地、洗碗的动作。')
@@ -102,7 +102,7 @@ const projects = [
       'A sock that missed the laundry basket made me smile. Could I look at the rest of the mess that way? I translated colours from my photographs into nearly fifty thousand hand-set beads, then returned the pieces to the sink and the dining table.',
       '一只袜子，要掉不掉地挂在洗衣篮边，忽然显得有点可爱。那些平时看着闹心的杂物，也能这样看吗？我把照片里的颜色变成近五万颗手缀的珠子，再把成品放回洗手台旁和饭桌上。'),
     works:[
-      piece('Space','空间','40 × 40',resin,beading,[75,74,76]),
+      piece('Space','空间','40 × 40',resin,beading,[75,74,245,76]),
       piece('Liminality','临界','40 × 40 × 5',resin,beading,[82,79,83]),
       piece('Stratum','层','50 × 50',resin,beading,[88,86,87])
     ]
@@ -197,8 +197,8 @@ const schools = [
 
 const exhibitions = [
   ['2025.08',textPair('SPINEXPO Shanghai','SPINEXPO Shanghai'),textPair('Shanghai','上海')],
-  ['2025.07',textPair('Royal College of Art Textile Festival','英国皇家艺术学院纺织节'),textPair('London','伦敦')],
   ['2024.08',textPair('LABYRINTH','LABYRINTH'),textPair('Foshan','佛山')],
+  ['2024.07',textPair('Royal College of Art Textile Festival','英国皇家艺术学院纺织节'),textPair('London','伦敦')],
   ['2024.05',textPair('Royal College of Art WIP Show','英国皇家艺术学院在研作品展'),textPair('London','伦敦')],
   ['2024.01',textPair('MP Gallery Exhibition','MP 画廊展览'),textPair('London','伦敦')],
   ['2023.07',textPair('Neverland','Neverland'),textPair('Shanghai','上海')]

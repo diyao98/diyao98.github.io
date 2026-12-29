@@ -409,7 +409,8 @@
         <figcaption class="plate-key"><span>${label(w)}</span><span>${label(p)}, ${p.year}</span></figcaption>
       </figure>`;
       const lead = i===0 || routeNow().split('/')[1]===workId(w);
-      const layout = w.photos.length > 2 ? 'trio' : w.photos.length === 2 ? 'pair' : 'single';
+      const layout = w.photos.length === 4 ? 'quartet'
+        : w.photos.length > 2 ? 'trio' : w.photos.length === 2 ? 'pair' : 'single';
       const prints = w.photos.map((id,j)=>galleryPhoto(id,w,lead && j===0,'view-'+j));
       const views = layout==='trio'
         ? `${prints[0]}<div class="other-views">${prints.slice(1).join('')}</div>`

@@ -59,4 +59,5 @@ const photographs = {
   242: ["images/decorative-mosaic/red-beads.webp", 946, 1264, "Tiny red beads catch the light among loops of clear fishing line.", "透明鱼线环环交叠，细小的红珠在光下闪烁。"],
   243: ["images/publications/resist-dyeing.webp", 299, 450, "A detail from Figure 3 of Materializing the Invisible. Violet and red dye settle into the folds of silk.", "《让隐形劳动显形》图 3 局部。紫红色染料落在丝绸的细褶之间。"],
   244: ["images/traces/installation.webp", 3200, 2136, "Five silk works and the handwritten stitching diary hang side by side in six clear frames.", "五件丝绸作品和一页手写缝纫日记，并列在六个透明展框中。"],
+  245: ["images/life-filter/space-vase.webp", 1707, 2560, "A pink rose and tall stems rise from a beaded vase balanced on a plate above a lace tablecloth.", "一枝粉玫瑰和几茎小花从串珠花器中伸出，花器下的瓷盘架在蕾丝桌布上方。"],
 };
