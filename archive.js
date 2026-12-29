@@ -4,6 +4,9 @@
 'use strict';
 
 const contactAddress = 'di_yao98@163.com';
+const orcid = '0009-0009-9161-6348';
+const ho = {name:'Chu Po Ho', profile:'https://research.polyu.edu.hk/en/persons/chu-po-ho/'};
+const huang = {name:'Tsai-chun Huang', profile:'https://research.polyu.edu.hk/en/persons/tsai-chun-huang/'};
 const textPair = (en, zh) => [en, zh];
 const silk = textPair('Silk organza', '真丝欧根纱');
 const dye = textPair('Tie-dye and natural dyeing', '扎染、天然染色');
@@ -108,7 +111,7 @@ const projects = [
     ]
   },
   {
-    slug:'natural-growth', title:'Natural Growth', zh:'自然生长', year:2022, covers:[206,207],
+    slug:'natural-growth', title:'Natural Growth', zh:'自然生长', year:2022, covers:[205],
     type:textPair('Textile structures', '纺织结构'),
     materials:textPair('Mesh, thread, beads and layered frames', '网布、线、串珠与叠层框架'),
     lead:textPair('A pattern from my grandmother’s quilt reappears between two moving layers.',
@@ -123,7 +126,7 @@ const projects = [
     ]
   },
   {
-    slug:'suspended-desire', title:'Suspended Desire', zh:'悬置的欲望', year:2021, covers:[223],
+    slug:'suspended-desire', title:'Suspended Desire', zh:'悬置的欲望', year:2021, covers:[226],
     type:textPair('Articulated textiles and still life','活动纺织结构与静物摄影'),
     materials:textPair('Acrylic, stainless steel, nylon, magnets and mesh','亚克力、不锈钢、尼龙、磁铁与网布'),
     lead:textPair('Can a piece of cloth slow the hand that reaches for another bite?',
@@ -155,20 +158,18 @@ const publications = [
   {
     title:'Materializing the Invisible: Embodied Translation of Domestic Labor Through Textile Resist-Dyeing Practices',
     titleZh:'让隐形劳动显形：以纺织防染实践转译家务劳动的身体经验',
-    venue:'TEXTILE', issue:'2026, 24(4), 998–1008',
+    authors:[{name:'Di Yao', corresponding:true}],
+    venue:'TEXTILE: The Journal of Cloth and Culture', issue:'2026, 24(4), 998–1008',
     status:textPair('Published','已发表'), doi:'10.1080/14759756.2026.2650406',
-    project:'traces', image:243, pdf:"publications/materializing-the-invisible.pdf",
-    note:textPair('How can cloth record the effort that goes into keeping a home clean? I trace the pressure and rhythm of repetitive work through the patches of silk that stitching and binding shield from dye.',
-                  '把一间屋子打扫干净，要花多少力气？丝绸缝扎后，染液难以渗入针脚收紧的部分。我从这些留白中追溯重复劳动的力度与节奏。')
+    project:'traces', pdf:"publications/materializing-the-invisible.pdf"
   },
   {
     title:'Aesthetic Translation Strategies and Effect Evaluation of Everyday Readymades: A Case Study of "Life Filter"',
     titleZh:'日常现成品的审美转译策略与效果评估：以《生活滤镜》为例',
+    authors:[{name:'Di Yao'}, {name:ho.name, corresponding:true}, {name:huang.name}],
     venue:'The Design Journal', issue:'',
     status:textPair('Under review','审稿中'), doi:null,
-    project:'life-filter', image:87,
-    note:textPair('In Life Filter, I reworked photographs of household objects into 3D-printed sculptures covered with beads. The paper examines how we see these objects when they return to the rooms they came from.',
-                  '在《生活滤镜》中，我从家用物品的照片出发，用 3D 打印与手工串珠重新塑造它们。这篇论文研究当它们回到原来的房间时，我们看待日常物件的方式有了怎样的变化。')
+    project:'life-filter'
   }
 ];
 
@@ -178,7 +179,7 @@ const schools = [
     dates:textPair('Sep 2026 – Present','2026.09 至今'),
     name:textPair('The Hong Kong Polytechnic University','香港理工大学'),
     degree:textPair('PhD student, School of Fashion and Textiles','时装及纺织学院 · 博士研究生'),
-    tutors:textPair('Supervised by Chu-po Ho and co-supervised by Tsai-chun Huang','导师 Chu-po Ho · 联合导师 Tsai-chun Huang')
+    tutors:textPair(`Supervised by ${ho.name} and ${huang.name}`,`导师 ${ho.name} · 联合导师 ${huang.name}`)
   },
   {
     mark:'RCA', logo:"images/schools/rca.svg", url:'https://www.rca.ac.uk/study/programme-finder/textiles-ma/',
@@ -202,10 +203,4 @@ const exhibitions = [
   ['2024.05',textPair('Royal College of Art WIP Show','英国皇家艺术学院在研作品展'),textPair('London','伦敦')],
   ['2024.01',textPair('MP Gallery Exhibition','MP 画廊展览'),textPair('London','伦敦')],
   ['2023.07',textPair('Neverland','Neverland'),textPair('Shanghai','上海')]
-];
-
-const practice = [
-  ['2021–2022',textPair('Movement and pattern','动作与纹样'),textPair('I built joints that follow the bend of an arm and layered patterns that shift as we move.','我做出能随着手臂屈伸的关节，把纹样分层叠合，让它们随着人的移动而改变。'),['decorative-mosaic','suspended-desire','natural-growth']],
-  ['2022–2024',textPair('Objects at home','家中之物'),textPair('I photographed things at home and asked other people which objects they wanted to mend.','我拍下家里的物件，也问别人最想修好身边的哪一件东西。'),['life-filter','tendrils','repair','romantic-dimension']],
-  ['2024–2026',textPair('The time of domestic work','家务劳动里的时间'),textPair('I use hand stitching and plant dyes to record the hours women spend caring for a home.','我用手缝和植物染记录女性照料家庭所投入的时间。'),['traces']]
 ];

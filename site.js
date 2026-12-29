@@ -4,7 +4,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const main = $('#main'), mast = $('#site-header'), footer = $('#contact');
+  const main = $('#main'), mast = $('#site-header'), footer = $('#site-footer');
   const dialog = $('#viewer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let railSlide = 0, galleryController;
@@ -36,7 +36,7 @@
     statusTime = setTimeout(() => el.classList.remove('show'), 2200);
   }
   function topbar() {
-    const items = [['about',say('About','关于我')],['education',say('Education','教育经历')],['research',say('Publications','论文')],['portfolio',say('Portfolio','作品')],['exhibitions',say('Exhibitions','展览')],['contact',say('Contact','联系')]];
+    const items = [['about',say('About','关于我')],['education',say('Education','教育经历')],['research',say('Publications','论文')],['portfolio',say('Portfolio','作品')],['exhibitions',say('Exhibitions','展览')]];
     const selected = index.has(current) ? 'portfolio' : 'about';
     mast.innerHTML = `<div class="mast-inner">
       <a class="signature" aria-label="${say('Di Yao, home','姚迪，返回首页')}" href="#home"><img src="needle.svg" width="70" height="45" alt=""></a>
@@ -57,53 +57,54 @@
     $('#toggle-nav').setAttribute('aria-expanded',String(menu));
     $('#toggle-nav').setAttribute('aria-label',menu?say('Close menu','收起导航'):say('Open menu','打开导航'));
   }
-  function contact() {
-    footer.innerHTML = `<div class="contact-inner bound">
+  function renderFooter() {
+    footer.innerHTML = `<div class="footer-inner bound">
       <div class="thread-end" aria-hidden="true">
         <svg viewBox="0 0 202 63" fill="none">
           <path d="M1 40c40 3 62-4 74-13 22-18-11-31-10-11 0 30 55 38 66 13 7-17-25-10-23 13 3 25 32 19 28-4-3-15-9 13 29-8" />
           <path d="m140 49 43-34c4-3 6 0 2 3Z" class="pin"/><path d="m177 21 24-9"/>
         </svg>
       </div>
-      <h2 tabindex="-1">${say('Contact','联系我')}</h2>
-      <div class="mail-line">
-        <a href="mailto:${contactAddress}" class="email">${contactAddress} ${upRight}</a>
-        <button type="button" data-copy="email" aria-label="${say('Copy email address','复制邮箱')}" title="${say('Copy email address','复制邮箱')}">
-          <svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="7" y="6" width="12" height="14" rx="1"/><path d="M4 16H2V2h12v2"/></svg>
-        </button>
-      </div>
       <div class="footline"><span>© ${new Date().getFullYear()} Di Yao <span lang="zh-CN">姚迪</span></span>
         <button type="button" data-top>${say('Back to top','回到顶部')} ${arrow('up')}</button>
       </div></div>`;
   }
   function intro() {
-    return `<section class="intro bound" id="about" aria-labelledby="artist">
+    const article = publications.find(p=>p.doi);
+    const scholar = 'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+article.title+'"');
+    const lookup = say('Find this paper on Google Scholar','在 Google Scholar 上查找这篇论文')+' · '+esc(article.title);
+    const supervisor = person => `<a lang="en" href="${person.profile}" ${external} title="${person===ho?say('Supervisor','导师'):say('Co-supervisor','联合导师')}">${person.name}</a>`;
+    const copyLabel = say('Copy email address','复制邮箱');
+    return `<section class="intro bound" id="about" aria-labelledby="profile-name">
       <div class="opening">
         <div class="intro-copy">
-          <h1 id="artist">${say('Di Yao','姚迪')}</h1>
-          <p class="role">${say('Textile artist and PhD researcher at<br> The Hong Kong Polytechnic University.', '纤维艺术家，现于香港理工大学<br>时装及纺织学院攻读博士学位。')}</p>
-          <p class="focus">${say('I study how textiles can support the neck.<br> In silk, I trace the work of my mother’s hands.', '我研究织物怎样托住颈部，<br>也用丝绸记录母亲双手的劳作。')}</p>
-          <button type="button" class="more-profile small-link" aria-expanded="false" aria-controls="profile-notes">${say('More about me','更多介绍')}</button>
+          <h1 id="profile-name">${say('Di Yao','姚迪')}</h1>
+          <p class="role">${say('PhD student in Fashion and Textiles at<br> The Hong Kong Polytechnic University', '香港理工大学时装及纺织学院<br>博士研究生')}</p>
+          <p class="supervision">${say(
+            `Supervised by ${supervisor(ho)} and ${supervisor(huang)}`,
+            `导师 ${supervisor(ho)} · 联合导师 ${supervisor(huang)}`)}</p>
+          <p class="focus">${say('I study affective ergonomics in wearable design, focusing on how textile neck supports fit and feel.', '我研究可穿戴设计中的情感工效学，关注织物颈托的贴合度和佩戴感受。')}</p>
+          <div class="profile-links" id="profile-links" tabindex="-1">
+            <span class="mail-line">
+              <a href="mailto:${contactAddress}" class="email" lang="en">${contactAddress}</a>
+              <button type="button" data-copy="email" aria-label="${copyLabel}" title="${copyLabel}">
+                <svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="7" y="6" width="12" height="14" rx="1"/><path d="M4 16H2V2h12v2"/></svg>
+              </button>
+            </span>
+            <span class="profiles">
+              <a class="small-link" href="${scholar}" ${external} title="${lookup}" aria-label="${lookup}">Google Scholar ${upRight}</a>
+              <a class="small-link" href="https://orcid.org/${orcid}" ${external} title="ORCID iD ${orcid}" aria-label="ORCID iD ${orcid}">ORCID ${upRight}</a>
+            </span>
+          </div>
         </div>
         <figure class="portrait">${photo(6,true)}</figure>
-      </div>
-      <div class="profile-notes" id="profile-notes" hidden>
-        <section id="doctoral">
-          <h2 tabindex="-1">${say('Research &amp; practice','研究与创作')}</h2>
-          <p>${say('What would make someone want to wear a neck support every morning? At PolyU, I study how soft textiles and 3D-printed structures fit against the skin, how they look when worn and how much support they give.', '怎样的颈托，让人每天早上都愿意戴上？在香港理工大学，我研究柔性织物与 3D 打印结构贴着皮肤时的触感、戴上后的样子，以及它们能提供多少支撑。')}</p>
-          <p>${say('At the Royal College of Art, I began with objects people could not bear to throw away. I stitched along the splits in a palm-leaf fan. Later, I repeated a gesture I knew from watching my mother wring out a towel, twisting lengths of silk before dipping them in dye.', '在英国皇家艺术学院，我从那些让人舍不得扔掉的物件开始。我沿着一把旧蒲扇的裂缝缝补。后来，我想起母亲拧毛巾的手势，也照着那样把丝绸绞紧，再浸入染液。')}</p>
-        </section>
-        <details class="fold" id="practice"><summary>${say('Creative practice','创作历程')}</summary>
-          <ol class="practice-list">${practice.map(experience).join('')}</ol>
-        </details>
-        <button type="button" class="small-link close-profile">${say('Back to introduction','返回简介')} ${arrow('up')}</button>
       </div>
     </section>`;
   }
   function education(s) {
     return `<li class="school">
       <span class="school-emblem" aria-hidden="true">
-        <span class="mark-${s.mark.toLowerCase()}"><img src="${s.logo}" alt="" loading="lazy" decoding="async"></span>
+        <img class="mark-${s.mark.toLowerCase()}" src="${s.logo}" alt="" loading="lazy" decoding="async">
       </span>
       <p class="date">${tr(s.dates)}</p>
       <div>
@@ -113,38 +114,20 @@
       </div>
     </li>`;
   }
-  function experience([range,title,body,works]) {
-    return `<li><p class="date">${range}</p><h3>${tr(title)}</h3><p>${tr(body)}</p>
-      <div>${works.map(slug=>`<a href="#${slug}">${emphasis(label(index.get(slug)))}</a>`).join('')}</div>
-    </li>`;
-  }
   function journalCard(pub) {
     const title = esc(say(pub.title,pub.titleZh));
-    const doi = pub.doi && 'https://doi.org/'+pub.doi;
-    const work = index.get(pub.project);
-    const status = doi?say('Published 2026','2026 年发表'):tr(pub.status);
-    const destination = pub.pdf || doi || '#'+pub.project;
-    const action = pub.pdf?say('Read PDF','阅读 PDF'):doi?say('Read article','阅读论文'):say('View Life Filter','查看《生活滤镜》');
-    const reader = pub.pdf ? 'data-read-paper="'+pub.project+'" aria-haspopup="dialog"' : '';
-    return `<article class="paper-preview" id="paper-${pub.project}" tabindex="-1">
-      <a class="paper-art" href="${destination}" ${reader} ${doi?external:''} tabindex="-1" aria-label="${action}">${photo(pub.image)}</a>
-      <div class="paper-copy">
-        <p class="meta"><cite lang="en">${pub.venue}</cite> <span>·</span> <span class="paper-status">${status}</span></p>
-        <h3>${doi?`<a href="${destination}" ${reader} ${external}>${title.replace('Resist-Dyeing','<span class="together">Resist-Dyeing</span>')}</a>`:title}</h3>
-        <div class="paper-links">
-          <a class="small-link" href="${destination}" ${reader} ${doi?external:''}>${emphasis(action)} ${doi&&!pub.pdf?upRight:arrow()}</a>
-          <button type="button" class="paper-toggle" aria-label="${say('Details for','论文详情 ·')} ${title}" aria-expanded="false" aria-controls="details-${pub.project}">${say('Details','详情')}</button>
-        </div>
-        <div class="paper-note" id="details-${pub.project}" hidden>
-          ${zh?`<p lang="en" class="original-title">${esc(pub.title)}</p>`:''}
-          <p class="byline">Di Yao · ${pub.venue} · ${doi?pub.issue:tr(pub.status)}</p>
-          <p>${tr(pub.note)}</p>
-          ${doi?`<div class="article-links">
-            <a class="small-link" href="${doi}" ${external}>${emphasis('DOI '+pub.doi)} ${upRight}</a>
-            <button type="button" class="small-link copy-ref" data-copy="citation">${emphasis(say('Copy citation','复制引用'))}</button>
-            <a class="small-link" href="#${pub.project}">${emphasis(say('View ','查看作品 · ')+label(work))} ${arrow()}</a>
-          </div>`:''}
-        </div>
+    const authors = pub.authors.map(author=>
+      `<span class="author">${esc(author.name)}${author.corresponding?'<sup>*</sup>':''}</span>`
+    ).join(', ');
+    const reader = pub.pdf ? `href="${pub.pdf}" data-read-paper="${pub.project}" aria-haspopup="dialog" ${external}` : '';
+    return `<article class="paper-preview" id="paper-${pub.project}" tabindex="-1" aria-labelledby="title-${pub.project}">
+      <h3 id="title-${pub.project}">${pub.pdf?`<a ${reader}>${title}</a>`:title}</h3>
+      ${zh?`<p lang="en" class="original-title">${esc(pub.title)}</p>`:''}
+      <div class="paper-links">
+        <p class="byline">
+          <span class="authors" lang="en">${authors}</span><span class="venue-separator"> · </span><cite lang="en">${esc(pub.venue)}</cite>
+          <span class="publication-info"><span class="separator">· </span>${pub.issue?`<span class="issue" lang="en">${pub.issue}</span>`:`<span class="paper-status">${tr(pub.status)}</span>`}${pub.pdf?` <a class="small-link read-pdf" ${reader}>${emphasis(say('Read PDF','阅读 PDF'))} ${arrow()}</a>`:''}</span>
+        </p>
       </div>
     </article>`;
   }
@@ -161,7 +144,7 @@
       <div class="gallery" aria-roledescription="${say('carousel','轮播')}" role="region" aria-label="${say('Featured series','作品系列')}">
         <div class="rail" tabindex="0" role="group" aria-label="${say('Use the left and right arrow keys to browse','用左右方向键浏览')}">
           ${projects.map((p,i)=>`<a class="slide" href="#${p.slug}" aria-label="${label(p)}, ${p.year}" draggable="false">
-            ${p.covers.map(id=>`<span class="window">${photo(id,location.hash==='#portfolio' && i===railSlide,true)}</span>`).join('')}
+            ${p.covers.map(id=>`<span class="window">${photo(id,location.hash.split('/')[0]==='#portfolio' && i===railSlide,true)}</span>`).join('')}
             <span class="veil" aria-hidden="true"><span>${label(p)}</span><small>${p.year}</small></span></a>`).join('')}
         </div>
         <div class="rail-tools">
@@ -713,10 +696,8 @@
     dialog.showModal();
     step(0);
   }
-  async function copyWhat(kind, target) {
-    const paper = publications[0];
-    const value = kind==='email' ? contactAddress :
-      `Yao, D. (2026). ${paper.title}. TEXTILE, 24(4), 998–1008. https://doi.org/${paper.doi}`;
+  async function copyEmail(target) {
+    const value = contactAddress;
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -734,14 +715,14 @@
         return;
       }
     }
-    status(kind==='email'?say('Email address copied','邮箱已复制'):say('Citation copied','引用已复制'));
+    status(say('Email address copied','邮箱已复制'));
   }
   // About, education, publications, portfolio and exhibitions share a page.
   // Existing shared links also lead to their original sections.
   const routeNow = () => location.hash.slice(1) || 'home';
   const pageFor = (to,restore) => {
     const [base] = to.split('/');
-    const name = ['main','contact'].includes(base) ? restore?.base||current : base;
+    const name = base==='main' ? restore?.base||current : base;
     return index.has(name) ? name : 'home';
   };
   function render(base) {
@@ -756,13 +737,13 @@
     document.body.dataset.page=current;
     mast.classList.remove('open');
     topbar();
-    contact();
+    renderFooter();
     main.innerHTML=index.has(current)?workPage(index.get(current)):homePage();
     if (current==='traces') { bindDiary(); bindFilm(movie,resume); }
     if (current==='home') {
       galleryController=new AbortController();
       mountGallery($('.gallery'),galleryController.signal);
-      document.title=zh?'姚迪 Di Yao · 纤维艺术与研究':homeTitle;
+      document.title=zh?'姚迪 Di Yao · 纺织与可穿戴设计研究':homeTitle;
     } else {
       document.title=`${label(index.get(current))} — ${say('Di Yao','姚迪')}`;
     }
@@ -793,14 +774,15 @@
   function anchorElement(to) {
     const [base,part]=to.split('/');
     const find=id=>document.getElementById(id);
-    if(base==='contact')return footer;
+    // Old contact links still reach the homepage email on short screens.
+    if(base==='contact')return find('profile-links').getBoundingClientRect().bottom+scrollY>innerHeight ? find('profile-links') : null;
     if(base==='selected' || base==='portfolio')return find('portfolio');
     if(base==='research' || base==='publications') {
       if(part && find('paper-'+part))return find('paper-'+part);
       return find('research');
     }
     if(base==='education' || base==='exhibitions')return find(base);
-    if(base==='about' && ['education','exhibitions','practice','doctoral'].includes(part))return find(part);
+    if(base==='about' && ['education','exhibitions'].includes(part))return find(part);
     if(index.has(base) && part) {
       return find('piece-'+part);
     }
@@ -859,26 +841,19 @@
     const requested=datedRoute(route);
     const changed=dest!==current;
     if (requested>=0) reading=requested;
-    if (changed) {
-      if (dest!=='home') railSlide=projects.indexOf(index.get(dest));
-      else if (restore?.slide!=null) railSlide=restore.slide;
-      render(dest);
-    }
+    // A shared portfolio link can open on a specific cover. Back keeps the last
+    // position the visitor chose, even if they moved on from the linked cover.
+    const cover=route.startsWith('portfolio/') ? projects.findIndex(p=>'portfolio/'+p.slug===route) : -1;
+    const nextSlide=dest==='home' ? restore?.slide ?? cover : projects.indexOf(index.get(dest));
+    const move=nextSlide>=0 && nextSlide!==railSlide;
+    if (move) railSlide=nextSlide;
+    if (changed || (move && dest==='home')) render(dest);
     if (requested>=0 && !changed) selectEntry(requested,{link:false});
     if (restore?.scroll!=null) {
       openNotes(restore.opened||[]);
       main.focus({preventScroll:true});
       window.scrollTo({top:restore.scroll,behavior:'instant'});
     } else {
-      const [base,part]=route.split('/');
-      if(['research','publications'].includes(base) && part){
-        const note=document.getElementById('details-'+part);
-        if(note)panel(note.closest('article').querySelector('.paper-toggle'),true);
-      }
-      if(base==='about' && ['doctoral','practice'].includes(part)) {
-        panel($('.more-profile'),true);
-        if(part==='practice')$('#practice').open=true;
-      }
       scrollToAnchor(route);
     }
     updateHeader();
@@ -897,7 +872,7 @@
   }
   function translate() {
     // Match the visible caption or dated line after the language reflows.
-    const fragments = '.intro, #doctoral, #education, .work-intro, .plate, .diary-reader, .school, #research, #portfolio, .work-index, #exhibitions, .show-row, .paper-preview, .practice-list li, footer';
+    const fragments = '.intro, .profile-links, #education, .work-intro, .plate, .diary-reader, .school, #research, #portfolio, .work-index, #exhibitions, .show-row, .paper-preview, footer';
     const old = all(fragments);
     const edge=mast.offsetHeight+64;
     const active = old.reduce((best,el,i)=>{
@@ -940,13 +915,7 @@
       else if($('#education').getBoundingClientRect().top<=line)here='education';
       else here='about';
     }
-    if (bottom) {
-      // On tall screens the last two links can lead to the same scroll position.
-      const showList=current==='home' && ['exhibitions','about/exhibitions'].includes(routeNow()) &&
-        $('#exhibitions').getBoundingClientRect().top>=mast.offsetHeight-1;
-      here=showList ? 'exhibitions' : 'contact';
-    }
-    mast.classList.toggle('at-contact',here==='contact');
+    if (bottom && current==='home') here='exhibitions';
     const active=$('#links [aria-current]');
     if (active?.hash!=='#'+here) {
       active?.removeAttribute('aria-current');
@@ -980,21 +949,9 @@
     else if (target.hasAttribute('data-entry')) selectEntry(Number(target.dataset.entry));
     else if (target.hasAttribute('data-ink')) selectEntry(Number(target.dataset.ink));
     else if (target.hasAttribute('data-turn')) selectEntry(reading+Number(target.dataset.turn));
-    else if (target.matches('.close-profile')) {
-      panel($('.more-profile'),false);
-      scrollToAnchor('about');
-      $('.more-profile').focus({preventScroll:true});
-    }
-    else if (target.matches('.paper-toggle,.more-profile,.dates-toggle,.work-toggle')) {
+    else if (target.matches('.dates-toggle,.work-toggle')) {
       const open=target.getAttribute('aria-expanded')!=='true';
       panel(target,open);
-      if(target.matches('.more-profile')){
-        if(open) {
-          const notes=$('#profile-notes');
-          $('#doctoral h2').focus({preventScroll:true});
-          window.scrollBy({top:notes.getBoundingClientRect().top-mast.offsetHeight-25,behavior:'instant'});
-        } else scrollToAnchor('about');
-      }
       if(target.matches('.work-toggle') && !open) {
         scrollToAnchor('portfolio');
         target.focus({preventScroll:true});
@@ -1004,15 +961,10 @@
         const end=$('#work-index').getBoundingClientRect().bottom+24;
         if(end>innerHeight)window.scrollBy({top:Math.min(end-innerHeight,Math.max(0,top-mast.offsetHeight-28)),behavior:'instant'});
       }
-      if(target.matches('.paper-toggle') && open){
-        const card=target.closest('.paper-preview');
-        const rect=card.getBoundingClientRect();
-        if(rect.bottom>innerHeight-26)window.scrollBy({top:Math.min(rect.bottom-innerHeight+26,Math.max(0,rect.top-mast.offsetHeight-26)),behavior:'instant'});
-      }
       updateHeader();
     }
     else if (target.hasAttribute('data-zoom')) showPhoto(Number(target.dataset.zoom), target);
-    else if (target.hasAttribute('data-copy')) copyWhat(target.dataset.copy,target);
+    else if (target.dataset.copy==='email') copyEmail(target);
     else if (target.getAttribute('href')?.startsWith('#')) {
       e.preventDefault();
       visit(target.hash.slice(1));

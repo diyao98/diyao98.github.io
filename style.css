@@ -66,7 +66,7 @@ html[lang=zh-CN] h3[lang=en] {letter-spacing:0;line-height:1.2}
 .skip:focus {top:1rem}
 .meta,.date,.facts,.gloss {font:400 var(--caption)/1.52 var(--prose);color:var(--muted)}
 .meta {letter-spacing:.038em}
-.meta span,.facts span {padding-inline:.25em}
+.facts span {padding-inline:.25em}
 .arrow {width:34px;height:20px;stroke-width:1.45}
 .arrow.reverse {transform:rotate(180deg)}
 .arrow.up {width:21px;transform:rotate(-90deg);stroke-width:2}
@@ -118,45 +118,34 @@ a:hover .underline,button:hover .underline {background-size:0 1px}
   content:"";position:absolute;bottom:0;left:0;right:0;height:1.45px;background:var(--ink);
   transform:scaleX(0)
 }
-#site-header:not(.at-contact) #links a[aria-current]::after,
-.at-contact #links a:last-child::after {transform:scaleX(1)}
+#links a[aria-current]::after {transform:scaleX(1)}
 #links a:hover:not([aria-current]) {color:var(--red)}
 .tools {display:flex;gap:20px;justify-content:flex-end;align-items:center}
 #language {font:400 clamp(14px,1.05vw,18px)/1 var(--nav);letter-spacing:.08em;min-height:44px;min-width:44px}
 #language:hover {color:var(--red)}
 #toggle-nav {display:none}
 
-.paper-links {display:flex;align-items:center;flex-wrap:wrap}
-.paper-links>a {min-height:40px;margin-right:clamp(19px,1.8vw,32px);letter-spacing:.01em}
-.paper-toggle,.fold>summary {
+.fold>summary {
   list-style:none;display:flex;align-items:center;width:fit-content;gap:9px;min-height:40px;cursor:pointer;
   font:400 clamp(15px,1.16vw,18px)/1.5 var(--nav);letter-spacing:.018em;color:var(--muted);
 }
 .fold>summary::-webkit-details-marker {display:none}
-:is(.more-profile,.paper-toggle)::after,.fold>summary::after {
+.fold>summary::after {
   content:"";display:inline-block;flex:none;width:12px;height:12px;
   background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
              linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
 }
-:is(.more-profile,.paper-toggle)[aria-expanded=true]::after,.fold[open]>summary::after {background-size:100% 1px,0 0}
-.paper-toggle:is(:hover,[aria-expanded=true]),.fold>summary:hover,.fold[open]>summary {color:var(--red)}
-.paper-note {font-size:clamp(16px,1.2vw,19px)}
-.paper-note .byline {color:var(--muted);font-size:.92em}
-.paper-note p+p {margin-top:.7em}
-.paper-note .article-links {gap:6px 20px;margin-top:.7em}
-.paper-note .article-links .small-link {font-size:15px}
-.paper-note .article-links .small-link span {white-space:nowrap}
-.paper-note .article-links .small-link svg {width:13px}
-.paper-preview .original-title {line-height:1.32;letter-spacing:0}
+.fold[open]>summary::after {background-size:100% 1px,0 0}
+.fold>summary:hover,.fold[open]>summary {color:var(--red)}
 .project-actions {display:flex;align-items:center;gap:8px 32px;flex-wrap:wrap;margin-top:14px}
 .project-actions a {min-height:40px}
 .statement>p {font-size:clamp(22px,1.9vw,31px);color:var(--ink);font-weight:300;line-height:1.38;text-wrap:pretty}
 html[lang=zh-CN] .statement>p {font-size:clamp(19px,1.55vw,25px);line-height:1.65}
 .statement details p {margin-top:.85em}
-.contact-inner {margin-top:var(--space);text-align:center}
+.footer-inner {margin-top:var(--space)}
 .thread-end {
   display:flex;align-items:center;gap:clamp(22px,2.1vw,38px);max-width:100%;
-  margin-bottom:clamp(40px,5.65vw,92px);
+  margin-bottom:clamp(15px,1.8vw,30px);
 }
 .thread-end::before,.thread-end::after {
   content:"";height:1px;flex:auto;
@@ -164,35 +153,20 @@ html[lang=zh-CN] .statement>p {font-size:clamp(19px,1.55vw,25px);line-height:1.6
 }
 .thread-end svg {width:clamp(114px,12vw,196px);stroke:var(--red);stroke-width:1.9}
 .thread-end .pin {stroke:#30343a}
-.contact-inner>p {font-size:var(--text);margin:18px auto 16px}
-.mail-line {display:flex;align-items:center;justify-content:center;gap:10px}
-.email {
-  display:flex;align-items:center;gap:10px;color:var(--red);
-  font:300 clamp(29px,3vw,52px)/1.22 var(--display);letter-spacing:-.02em;
-}
-.email svg {width:.56em;height:.56em;transition:transform .32s var(--ease)}
-.email:hover svg {transform:translate(3px,-3px)}
-.mail-line button {display:grid;place-items:center;min-height:44px;width:44px;color:var(--muted)}
-.mail-line button svg {width:20px;stroke-width:1.25}
-.mail-line button:hover,.footline button:hover {color:var(--red)}
 .footline {
   display:flex;align-items:center;justify-content:space-between;text-align:left;
   font:400 clamp(14px,1.1vw,17px)/1.6 var(--nav);letter-spacing:.02em;
-  color:var(--muted);gap:10px;margin-top:clamp(80px,9vw,153px);
-  border-top:1px solid var(--seam);padding-block:21px max(21px,env(safe-area-inset-bottom));
+  color:var(--muted);gap:10px;
+  padding-block:21px max(21px,env(safe-area-inset-bottom));
 }
 .footline span[lang] {margin-left:5px;font-size:.92em}
 .footline button {min-height:44px;display:flex;gap:.45em;align-items:center}
 .footline svg {width:23px}
-.article-links {display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;margin-top:1.3em}
-.article-links .small-link {gap:6px;letter-spacing:0;min-height:34px}
-.article-links .copy-ref {color:var(--muted)}
 [hidden] {display:none!important}
 .simple h1,.simple h2 {margin:1em 0 .45em}
 .simple a {text-decoration:underline;text-underline-offset:4px}
 
-/* The first screen is one portrait and an introduction. No work appears
-   until the reader scrolls. Leave the picture at its original proportions. */
+/* One portrait and a short biography. */
 .intro {max-width:1180px}
 .opening {
   min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));
@@ -210,97 +184,109 @@ html[lang=zh-CN] .statement>p {font-size:clamp(19px,1.55vw,25px);line-height:1.6
 }
 .intro-copy .focus {
   margin:clamp(14px,1.3vw,24px) auto 0;
-  font-size:clamp(16px,1.32vw,20px);line-height:1.6;text-wrap:balance;
+  max-width:24em;font-size:clamp(16px,1.32vw,20px);line-height:1.6;text-wrap:balance;
 }
-.more-profile {margin-top:clamp(14px,1.55vw,26px);gap:8px;min-height:44px;font-size:clamp(15px,1.2vw,18px)}
-.more-profile::after {color:var(--red)}
 .portrait {width:min(72%,38svh,400px);justify-self:center}
 .portrait img {width:100%;height:auto}
 html[lang=zh-CN] .intro h1 {font-size:clamp(52px,5.25vw,100px);font-weight:200;letter-spacing:.16em;padding-left:.16em}
 html[lang=zh-CN] .intro-copy .role {font-size:clamp(17px,1.36vw,22px);line-height:1.74}
-html[lang=zh-CN] .intro-copy .focus {font-size:clamp(15px,1.16vw,18px);line-height:1.89}
-.profile-notes {
-  display:grid;grid-template-columns:minmax(0,1fr);gap:26px;
-  padding:clamp(26px,3.35vw,62px) 0 26px;margin:0 auto var(--space);max-width:890px;
-  border-block:1px solid var(--seam);font-size:clamp(16px,1.3vw,20px);
+html[lang=zh-CN] .intro-copy .focus {max-width:19em;letter-spacing:.01em;font-size:clamp(15px,1.16vw,18px);line-height:1.89}
+
+.intro-copy .supervision {
+  margin:5px auto 0;color:var(--muted);font-size:clamp(14px,1.19vw,18px);
+  line-height:1.55;text-wrap:balance;
 }
-#doctoral {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6%}
-#doctoral h2 {grid-column:1/-1}
-#doctoral p+p {margin:0}
-.close-profile {grid-column:1/-1;justify-self:center}
-.close-profile .arrow {width:18px}
-.close-profile:hover .arrow {translate:0 -4px}
-.profile-notes h2 {margin-bottom:24px;font-size:clamp(32px,3vw,49px)}
-.profile-notes .date {font-size:clamp(14px,1.04vw,17px);font-variant-numeric:tabular-nums;color:var(--red)}
-.profile-notes h3 {font-size:clamp(20px,1.68vw,27px);margin:3px 0 2px}
+.supervision a {white-space:nowrap;color:var(--body)}
+.supervision a:hover {color:var(--red);text-decoration:underline;text-underline-offset:.18em}
+html[lang=zh-CN] .intro-copy .supervision {letter-spacing:0}
+.profile-links,.mail-line,.profiles {display:flex;justify-content:center;align-items:center}
+.profile-links {
+  flex-wrap:wrap;column-gap:clamp(10px,1.35vw,28px);
+  margin-top:clamp(14px,1.55vw,26px);
+}
+.mail-line .email,.profiles a {
+  display:inline-flex;align-items:center;gap:4px;min-height:44px;
+  font:400 clamp(14px,1.19vw,18px)/1.4 var(--nav);letter-spacing:.01em;white-space:nowrap;
+}
+.mail-line .email {color:var(--red);font-family:var(--prose);font-size:clamp(15px,1.27vw,19px)}
+.mail-line button {display:grid;place-items:center;width:32px;height:44px;color:var(--muted)}
+.mail-line button svg {width:15px;stroke-width:1.35}
+.mail-line button:hover,.footline button:hover {color:var(--red)}
+.profiles {gap:clamp(20px,2.05vw,35px)}
+.profiles svg {width:13px;height:13px}
+.intro a:focus-visible,.mail-line .email:hover {
+  outline:0;color:var(--red);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1.5px;
+}
+
+/* Education, publications and exhibitions share the same reading width. */
+#education,#research,#exhibitions {max-width:895px}
+#education {margin-top:clamp(16px,3.8svh,64px);margin-bottom:clamp(108px,11.8vw,182px)}
+#education>h2,#research>h2,#exhibitions>h2 {text-align:center;margin-bottom:clamp(36px,min(4.4vw,6.6svh),78px)}
+.school {
+  display:grid;grid-template-columns:clamp(86px,9.5vw,120px) minmax(0,1fr) max-content;
+  grid-template-areas:"mark school dates";align-items:center;
+  gap:clamp(32px,4vw,56px);min-height:clamp(126px,10.7vw,149px);
+  font-size:clamp(16px,1.32vw,20px);line-height:1.55;
+}
+.school+.school {border-top:1px solid #e8e5e3}
+.school>div {grid-area:school;min-width:0;padding-block:18px}
+.school .date {grid-area:dates;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:clamp(14px,1.18vw,17px)}
+.school h3 {font-size:clamp(21px,1.92vw,26px);line-height:1.3;text-wrap:pretty;margin-bottom:4px}
+html[lang=zh-CN] .school h3 {font-size:clamp(19px,1.6vw,26px)}
 .school h3 svg {display:inline-block;width:.58em;margin-left:.16em;vertical-align:3%}
 .school a {color:var(--ink)}
 .school a:hover {color:var(--red)}
-.school .faculty {font-size:.91em;color:var(--muted);margin-top:3px}
-#practice {grid-column:1/-1}
-.practice-list {display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding-block:20px}
-.practice-list h3 {margin:.3em 0}
-.practice-list li>div {display:flex;flex-flow:row wrap;column-gap:15px;row-gap:5px;margin-top:12px;font:400 var(--caption)/1.7 var(--nav)}
-.practice-list a:hover,.more-profile:hover,.more-profile[aria-expanded=true] {color:var(--red)}
-
-
-/* Education, articles and the exhibition list share a left and right edge. */
-#education,#research,#exhibitions {
-  max-width:min(65.2vw + 32px,890px);
-  --mark-col:clamp(124px,min(12.25vw,17.8svh),184px);
-  --col-gap:clamp(36px,6.1vw,86px);
+.school .faculty {font-size:.91em;color:var(--muted);margin-top:3px;text-wrap:balance}
+/* The school name is already set beside each emblem. Centre the symbol
+   in the same frame, with the original artwork and proportions intact. */
+.school-emblem {
+  --symbol:clamp(46px,4.4vw,56px);
+  grid-area:mark;place-self:center;position:relative;overflow:hidden;
+  width:calc(var(--symbol) * 1.6);height:calc(var(--symbol) + 4px);
 }
-#education {margin-top:clamp(16px,3.8svh,64px);margin-bottom:clamp(102px,11vw,178px)}
-.school {
-  display:grid;grid-template-columns:var(--mark-col) minmax(0,1fr) max-content;
-  grid-template-areas:"mark school dates";
-  column-gap:clamp(22px,3.8vw,56px);align-items:baseline;
-  font-size:clamp(16px,1.32vw,20px);line-height:1.55;
+.school-emblem img {position:absolute;left:50%;top:50%;max-width:none;height:auto}
+/* Measurements below are in the original image coordinates.
+   The two insets fall in the blank space before the school lettering. */
+.mark-polyu {
+  width:calc(var(--symbol) * 1002 / 192);
+  translate:calc(-100% * 96.5 / 1002) -50%;
+  clip-path:inset(0 80% 0 0);
 }
-.school+.school {margin-top:clamp(20px,1.85vw,32px);border-top:1px solid #e8e5e3;padding-top:clamp(21px,1.95vw,34px)}
-.school>div {grid-area:school;min-width:0}
-.school .date {grid-area:dates;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:clamp(14px,1.18vw,17px)}
-.school h3 {font-size:clamp(21px,1.92vw,29px);line-height:1.31;text-wrap:pretty;margin-bottom:5px}
-html[lang=zh-CN] .school h3 {font-size:clamp(19px,1.6vw,26px)}
-/* Centre the emblems on one axis. In the complete RCA lockup the crest
-   is at 23.6% of the width. Let the wordmark extend into the column gap. */
-.school-emblem {grid-area:mark;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-self:center;min-width:0}
-.school-emblem>span {position:relative;display:block;overflow:hidden}
-.school-emblem img {position:absolute;max-width:none;left:0;top:0;width:100%;height:auto}
-.mark-polyu {width:clamp(48px,4.2vw,64px);aspect-ratio:1.057;translate:2.4% 0}
-.mark-polyu img {width:496%}
-.school-emblem .mark-rca {overflow:visible}
-.mark-rca {width:clamp(98px,8.5vw,120px);aspect-ratio:919/397;translate:26.4% 0}
-.mark-siva {width:clamp(44px,3.85vw,59px);aspect-ratio:1}
-.mark-siva img {width:350%;left:-125%;top:-69%}
+.mark-rca {
+  width:calc(var(--symbol) * .86 * 919 / 282);
+  translate:calc(-100% * 215.5 / 919) calc(-100% * 141 / 397);
+  clip-path:inset(0 0 26%);
+}
+.mark-siva {
+  width:calc(var(--symbol) * .92 * 3566 / 960);
+  translate:calc(-100% * 1782.5 / 3566) calc(-100% * 1201 / 3566);
+}
 
-/* Publications */
-#education>h2,#research>h2,#exhibitions>h2 {text-align:center;margin-bottom:clamp(36px,min(4.4vw,6.6svh),78px)}
-.paper-preview {
-  display:grid;grid-template-columns:clamp(124px,min(12.25vw,17.8svh),184px) minmax(0,1fr);
-  column-gap:var(--col-gap);align-items:start;
-  width:100%;margin-inline:auto;
+/* The titles, bylines and divider share the heading's centre line. */
+#publications {max-width:clamp(640px,52vw,760px);margin-inline:auto;text-align:center}
+.paper-preview {font-size:clamp(16px,1.31vw,19px);line-height:1.56}
+.paper-preview+.paper-preview {
+  margin-top:clamp(31px,3.1vw,52px);padding-top:clamp(31px,3.1vw,52px);
+  border-top:1px solid #e8e5e3;
 }
-.paper-art {display:block}
-.paper-art img {width:100%;height:auto}
-.paper-copy {align-self:center;max-width:605px}
-.paper-preview+.paper-preview {margin-top:clamp(42px,min(5vw,7.6svh),88px)}
-.paper-preview .meta {font-size:clamp(14px,1.12vw,18px);letter-spacing:.02em;line-height:1.35}
-.meta cite {font-weight:500;color:var(--ink)}
-.meta .paper-status {padding:0;color:var(--red);white-space:nowrap}
 .paper-preview h3 {
-  font-size:clamp(22px,2.03vw,30px);margin:12px 0 10px;line-height:1.32;letter-spacing:-.009em;text-wrap:pretty;
+  font-size:clamp(23px,2.03vw,30px);line-height:1.27;letter-spacing:-.012em;
+  text-wrap:balance;max-width:36em;margin-inline:auto;
 }
-html[lang=zh-CN] .paper-preview h3 {font-size:clamp(19px,1.54vw,26px);line-height:1.56;letter-spacing:.02em}
-.paper-preview h3 a {display:block}
-.paper-preview h3 a:hover,.paper-preview:has(.paper-art:hover) h3 a {color:var(--red)}
-.paper-note {margin:6px 0 12px;max-width:38em}
-.paper-note .article-links .small-link span {white-space:normal;overflow-wrap:anywhere}
-.paper-links {column-gap:1.7em}
-.paper-links>a {gap:6px;margin-right:0}
-.paper-links .small-link,.paper-toggle {font-size:clamp(15px,1.1vw,18px);min-height:40px}
-.paper-links .small-link .arrow {width:21px}
-.together {white-space:nowrap}
+html[lang=zh-CN] .paper-preview h3 {font-size:clamp(20px,1.67vw,25px);line-height:1.55;letter-spacing:.02em}
+.paper-preview h3 a:hover {color:var(--red)}
+html[lang=zh-CN] .paper-preview .original-title {
+  margin-top:4px;letter-spacing:0;font-size:.98em;line-height:1.4;color:var(--muted);text-wrap:balance
+}
+.paper-links {margin-top:10px}
+.paper-links .byline {color:var(--muted);font-size:clamp(15px,1.26vw,18px);line-height:1.65}
+.authors {color:var(--ink);font-weight:500}
+.author,.issue,.paper-status {white-space:nowrap}
+.author sup {font-size:.88em;line-height:0;vertical-align:super;color:var(--red);font-weight:500}
+.paper-status {color:var(--red)}
+.publication-info {white-space:nowrap}
+.read-pdf {margin-inline-start:clamp(13px,1.35vw,22px);font-size:clamp(15px,1.22vw,18px);color:var(--red);gap:7px;letter-spacing:0;white-space:nowrap}
+.read-pdf .arrow {width:21px}
 
 /* A single moving row of work, with the original split and landscape covers. */
 .selection {text-align:center;margin-block:clamp(104px,11.5vw,184px) clamp(110px,12vw,192px)}
@@ -331,8 +317,11 @@ html[lang=zh-CN] .paper-preview h3 {font-size:clamp(19px,1.54vw,26px);line-heigh
 }
 .rail.dragged,.rail.dragged .slide {cursor:grabbing}
 .slide:focus-visible {outline-offset:-5px}
-.window {display:block;overflow:hidden}
-.window {flex:1;min-width:0}
+/* Keep the fibre and bead detail sharp. Only the portfolio covers use
+   softened corners and a slight colour adjustment for the two cool stills. */
+.window {display:block;overflow:hidden;flex:1;min-width:0;border-radius:4px}
+.slide[href="#natural-growth"] img {filter:saturate(.80) contrast(.96);object-position:50% 48%}
+.slide[href="#suspended-desire"] img {filter:saturate(.79) contrast(.95);object-position:50% 0}
 /* A pair is evenly split in the centre. Extend the inner photograph to the
    viewport edge at either side, leaving no sliver of the outer photograph. */
 .rail {--half:50vw}
@@ -347,7 +336,7 @@ html[lang=zh-CN] .paper-preview h3 {font-size:clamp(19px,1.54vw,26px);line-heigh
   width:100%;height:100%;object-fit:cover;transition:transform .85s var(--ease);
 }
 .veil {
-  pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  border-radius:4px;pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
   color:#fff;background:#19151275;opacity:0;transition:opacity .38s;
 }
 .veil span {font:300 clamp(23px,2.32vw,32px)/1.14 var(--display);letter-spacing:-.02em;max-width:88%;text-align:center;text-wrap:balance}
@@ -403,12 +392,16 @@ html[lang=zh-CN] .show-row h3 {font-size:clamp(16px,1.27vw,22px);font-weight:400
   .mast-inner {padding-inline:3.7vw}
   #links {gap:clamp(5px,1vw,10px)}
   #links a {padding-inline:9px}
-  .opening {grid-template-columns:53% 47%}
+  .opening {grid-template-columns:54% 46%}
   .intro-copy .role {font-size:17px}
   .intro-copy .focus {font-size:15px}
-  .portrait {width:min(75%,40svh)}
-  #education,#research,#exhibitions {max-width:740px;--col-gap:5.3vw}
-  .paper-preview h3 {font-size:clamp(20px,2.15vw,24px)}
+  .portrait {width:min(76%,40svh)}
+  .profile-links {column-gap:9px}
+  .profiles {gap:16px}
+  .school {column-gap:3.5vw}
+  .school .faculty {font-size:14px}
+  .school h3 {font-size:clamp(19px,2.2vw,23px)}
+  .paper-preview h3 {font-size:clamp(21px,2.4vw,24px)}
   .rail-caption {min-width:216px}
 }
 @media(min-width:761px) and (max-width:880px) {
@@ -420,36 +413,34 @@ html[lang=zh-CN] .show-row h3 {font-size:clamp(16px,1.27vw,22px);font-weight:400
   .rail-tools {margin-block:9px 14px}
 }
 @media(max-width:760px) {
-  .opening {display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3svh,42px);padding-block:26px 46px}
+  .intro,#education,#research,#exhibitions {max-width:555px}
+  .opening {
+    display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(16px,2.8svh,36px);padding-block:26px 46px;
+  }
   .intro h1 {font-size:clamp(50px,13.4vw,76px)}
   .intro-copy .role {font-size:clamp(16px,4.25vw,19px);line-height:1.49;margin-top:17px}
   .intro-copy .focus {font-size:clamp(14px,3.95vw,17px);margin-top:13px;line-height:1.55}
-  .more-profile {margin-top:9px}
+  .intro-copy .supervision {font-size:14px}
   .portrait {width:min(55vw,28svh,290px)}
-  .profile-notes {grid-template-columns:1fr;max-width:510px;gap:30px}
-  .profile-notes h2 {margin-bottom:16px}
-  .practice-list {grid-template-columns:1fr;gap:28px}
-  #doctoral {display:block}
-  #doctoral p+p {margin-top:1.05em}
-  #education,#research,#exhibitions {max-width:555px}
+  .profile-links {column-gap:10px;margin-top:10px}
+  .profiles {gap:21px}
+  .mail-line button {width:36px}
   #education {margin-top:42px;margin-bottom:98px}
-  .school {grid-template-columns:25% minmax(0,1fr);grid-template-areas:"mark dates" "mark school";column-gap:5vw}
-  .school .date {text-align:left;margin-bottom:5px;font-size:14px}
-  .school h3 {font-size:clamp(19px,3.3vw,22px);text-wrap:balance}
+  .school {grid-template-columns:84px minmax(0,1fr);grid-template-areas:"mark dates" "mark school";gap:4px 5vw;padding-block:22px}
+  .school .date {text-align:left;font-size:14px}
+  .school>div {padding:0}
+  .school h3 {font-size:clamp(19px,3.4vw,22px)}
   .school p {font-size:16px}
-  .school .faculty {font-size:14px;text-wrap:balance}
-  .school-emblem {align-self:start;margin-top:27px;translate:-14% 0}
-  .mark-polyu {width:min(60%,46px)}
-  .mark-siva {width:min(56%,42px)}
-  .mark-rca {width:min(91%,102px)}
-
-  #education>h2,#research>h2,#exhibitions>h2 {margin-bottom:40px}
-  .paper-preview {width:min(100%,555px);grid-template-columns:25% minmax(0,1fr);column-gap:5vw}
-  .paper-copy {align-self:start}
-  .paper-preview h3 {font-size:clamp(19px,3.3vw,22px)}
-  .paper-links {column-gap:20px}
-  .paper-links .small-link,.paper-toggle {min-height:44px}
-  .paper-preview+.paper-preview {margin-top:48px}
+  .school .faculty {font-size:14px}
+  #education>h2,#research>h2,#exhibitions>h2 {margin-bottom:32px}
+  .paper-preview h3 {font-size:clamp(20px,3.5vw,23px)}
+  .paper-preview+.paper-preview {margin-top:25px;padding-top:30px}
+  .paper-links {margin-top:9px}
+  .paper-links .byline {text-wrap:balance}
+  .publication-info:has(.read-pdf) {display:block}
+  .publication-info:has(.read-pdf) .separator {display:none}
+  .read-pdf {vertical-align:middle;min-height:44px}
   .selection {margin-block:98px 115px}
   .rail {--cover:clamp(44vw,18vw + 204px,70vw);--gap:9px}
   @supports (width:1cqi) {
@@ -470,35 +461,66 @@ html[lang=zh-CN] .show-row h3 {font-size:clamp(16px,1.27vw,22px);font-weight:400
 }
 @media(max-width:560px) {
   #education,#research,#exhibitions {max-width:430px}
-  .paper-preview,.school {grid-template-columns:26% minmax(0,1fr);column-gap:18px}
-  .paper-preview .meta {font-size:13px;letter-spacing:0}
-  .paper-preview .meta span {padding-inline:.04em}
-  .paper-preview h3 {font-size:18px;margin-block:7px 5px}
-  html[lang=zh-CN] .paper-preview h3 {font-size:17px}
-  .paper-links {column-gap:16px}
-  .paper-links .small-link,.paper-toggle {font-size:14px}
-  .paper-note {font-size:15px}
+  .school {
+    grid-template-columns:minmax(0,1fr) max-content;
+    grid-template-areas:"mark dates" "school school";gap:11px 8px;padding-block:23px 26px;
+  }
+  .school .date {text-align:right;font-size:13px}
+  .school-emblem {justify-self:start}
+  .school h3 {font-size:clamp(18px,5.1vw,20px);text-wrap:balance}
+  .school .faculty {text-wrap:balance}
+  .paper-links .byline {font-size:15px}
+  .paper-preview h3 {font-size:20px;line-height:1.33}
+  html[lang=zh-CN] .paper-preview h3 {font-size:18px}
   .show-row h3 {font-size:17px}
   .show-row time,.show-row>span {font-size:14px}
   .show-row {column-gap:9px}
 }
 @media(max-width:374px) {
   .intro-copy .role {font-size:15px}
-  .intro-copy .focus {font-size:14px}
-  .paper-preview,.school {column-gap:14px;grid-template-columns:23% minmax(0,1fr)}
-  .paper-links {column-gap:10px}
-  .paper-links a .arrow {display:none}
   .rail-caption a {font-size:16px}
   .rail-caption small {font-size:13px}
   .show-row {grid-template-columns:3.45em minmax(0,1fr);column-gap:13px}
   .show-row>span {grid-column:2;margin-top:4px}
 }
+@media (max-width:520px) {
+  .paper-links .byline:has(.paper-status) .authors {display:block;margin-bottom:3px}
+  .paper-links .byline:has(.paper-status) .venue-separator {display:none}
+}
+@media (max-width:470px) {
+  .profile-links {flex-direction:column;margin-top:12px}
+  .mail-line {position:relative}
+  .mail-line button {position:absolute;left:100%;width:38px}
+  .profiles {gap:26px}
+  .profiles a,.mail-line .email,.mail-line button {min-height:38px;height:38px}
+}
+@media (max-width:599px) and (max-height:740px) {
+  .opening {padding-block:15px 26px;gap:12px}
+  .intro h1 {font-size:clamp(41px,7svh,50px)}
+  .intro-copy .role {margin-top:13px}
+  .intro-copy .focus,.profile-links {margin-top:8px}
+  .portrait {width:clamp(115px,calc(44svh - 135px),190px)}
+  html[lang=zh-CN] .intro h1 {font-size:40px}
+  html[lang=zh-CN] .intro-copy .role {font-size:16px;line-height:1.46}
+  html[lang=zh-CN] .intro-copy .focus {line-height:1.65}
+
+}
 @media (min-width:540px) and (max-width:760px) and (orientation:landscape) {
-  .opening {display:grid;grid-template-columns:58% 42%;gap:0;align-items:center}
+  .intro {max-width:none}
+  .opening {display:grid;grid-template-columns:60% 40%;gap:0;align-items:center}
   .intro h1 {font-size:47px}
   .intro-copy .role {font-size:16px;margin-top:14px}
   .intro-copy .focus {font-size:14px}
   .portrait {width:min(80%,42svh);margin:auto}
+}
+@media (min-width:540px) and (max-width:1024px) and (max-height:450px) {
+  .opening {padding-block:10px 16px}
+  .intro h1,html[lang=zh-CN] .intro h1 {font-size:clamp(36px,10.8svh,48px);line-height:1.05}
+  .intro-copy .role,html[lang=zh-CN] .intro-copy .role {font-size:16px;line-height:1.4;margin-top:10px}
+  .intro-copy .focus,html[lang=zh-CN] .intro-copy .focus {font-size:14px;line-height:1.5;margin-top:8px}
+  .intro-copy .supervision {margin-top:3px}
+  .profile-links {margin-top:6px}
+  .mail-line button,.mail-line .email,.profiles a {min-height:36px;height:36px}
 }
 
 /* Project pages. In the reading view every photograph keeps its edges. */
@@ -949,12 +971,8 @@ html.viewing {overflow:hidden}
   #links a::after {display:none}
   #site-header:not(.open) #links {display:none}
   #site-header.open {background:white}
-  .contact-inner>p {max-width:21em;text-wrap:balance;font-size:16px}
-  .mail-line {gap:4px}
-  .mail-line .email {font-size:clamp(24px,6vw,31px)}
-  .mail-line button svg {width:17px}
-  .thread-end {gap:15px;margin-bottom:40px}
-  .footline {padding-block:14px;margin-top:64px;font-size:14px}
+  .thread-end {gap:15px;margin-bottom:10px}
+  .footline {padding-block:14px;font-size:14px}
   .footline span[lang] {margin-left:2px}
   .footline button {gap:4px}
   .footline svg {width:18px}
@@ -977,16 +995,14 @@ html.viewing {overflow:hidden}
   .viewer-toolbar .counter {font-size:14px}
 }
 @media(max-width:366px) {
-  .mail-line .email {font-size:22px;gap:5px}
   .footline {font-size:13px}
   .footline span[lang] {display:none}
-  .article-links .small-link {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;scroll-behavior:auto!important}
 }
 @media print {
-  #site-header,.footline button,.mail-line button,.next-work,.skip,.copy-ref,.trail {display:none!important}
+  #site-header,.footline button,.mail-line button,.next-work,.skip,.trail {display:none!important}
   .page {padding-top:0}
   .plate,.paper-preview,.school,.show-row {break-inside:avoid}
   .diary .dates-toggle,.diary .turn-date,.diary .dates button[aria-pressed=false] {display:none}
